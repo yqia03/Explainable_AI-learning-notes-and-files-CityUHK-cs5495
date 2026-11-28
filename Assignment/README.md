@@ -20,4 +20,6 @@
 
 - **Assignment 1 · XAI for Movie Rating Prediction**：[下载 Notebook 起始模板](Downloads/CS5495-2026A-assignment1-starter.ipynb)
 
+- **Assignment 2 · XAI for CNNs**：[下载 Notebook 起始模板](Downloads/CS5495-2026A-assignment2-starter.ipynb) · [下载 PDF 题面](Downloads/CS5495-2026A-assignment2-brief.pdf)
+
 [CityUHK Canvas（需登录）](https://canvas.cityu.edu.hk/courses/70602)

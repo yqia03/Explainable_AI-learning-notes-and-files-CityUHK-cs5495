@@ -12,10 +12,14 @@
 
 ## 课程资料下载
 
-以下是已核验的空白 Notebook；不附模型、数据包或测试答案。其他实践使用原有导学和 Canvas 入口。
+以下是 Tutorial 1–7 的课程起始 Notebook；已清除运行输出，不附模型、数据包或测试答案。Tutorial 7 的配套文件请从 [Canvas 的 Tutorial 7](https://canvas.cityu.edu.hk/courses/70602/modules/items/660997) 获取（需登录）。
 
 - **Tutorial 1**：[下载 Tutorial 1 Notebook](Downloads/Tutorial1-starter.ipynb)
+- **Tutorial 2**：[下载 Tutorial 2 Notebook](Downloads/Tutorial2-starter.ipynb)
+- **Tutorial 3**：[下载 Tutorial 3 Notebook](Downloads/Tutorial3-starter.ipynb)
+- **Tutorial 4**：[下载 Tutorial 4 Notebook](Downloads/Tutorial4-starter.ipynb)
 - **Tutorial 5**：[下载 Tutorial 5 Notebook](Downloads/Tutorial5-starter.ipynb)
 - **Tutorial 6**：[下载 Tutorial 6 Notebook](Downloads/Tutorial6-starter.ipynb)
+- **Tutorial 7**：[下载 Tutorial 7 Notebook](Downloads/Tutorial7-starter.ipynb)
 
 [CityUHK Canvas（需登录）](https://canvas.cityu.edu.hk/courses/70602)
