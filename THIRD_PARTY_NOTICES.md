@@ -1,0 +1,3 @@
+# Sources and redistribution
+
+This is an unofficial study companion. Local lecture and tutorial materials are cited by file name and page, section or cell, not mirrored. Original lecture figures, embedded course assets, recordings, transcripts, exam or assignment questions and answers, model/data archives and private submissions are not part of this repository. The earlier local notes remain unchanged; their public adaptation retains explanatory prose and formulas with restricted images, code blocks and private direct links omitted. Author and maintainer credit follows each separately linked public research artifact.
