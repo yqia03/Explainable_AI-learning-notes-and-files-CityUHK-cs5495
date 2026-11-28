@@ -22,7 +22,7 @@ jobs:
       - name: Stage public handbook
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          cp -R index.html chapters assets Lecture Assignment Project Tutorials "$RUNNER_TEMP/site/"
+          cp -R index.html chapters assets Lecture Assignment Project Tutorials References "$RUNNER_TEMP/site/"
           touch "$RUNNER_TEMP/site/.nojekyll"
       - uses: actions/upload-pages-artifact@v3
         with:

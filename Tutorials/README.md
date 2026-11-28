@@ -1,6 +1,6 @@
 # Tutorials（实践）
 
-这里结合自拟练习和已核验的课程空白 Notebook；不分发模型、测试答案和数据包。
+打开对应讲义和空白 Notebook，先做一题手算练习，再运行代码比较结果。
 
 - [Tutorial 1 · Python 与向量](../chapters/01.html)：做两个向量的点积，用正交方向验证投影残差。
 - [Tutorial 2 · 可解释回归](../chapters/02.html)：更换带截距的线性模型参照点，验算预测不变且贡献会变。
@@ -12,7 +12,7 @@
 
 ## 课程资料下载
 
-以下是 Tutorial 1–7 的课程起始 Notebook；已清除运行输出，不附模型、数据包或测试答案。Tutorial 7 的配套文件请从 [Canvas 的 Tutorial 7](https://canvas.cityu.edu.hk/courses/70602/modules/items/660997) 获取（需登录）。
+下载 Tutorial 1–7 起始 Notebook。Tutorial 7 的配套文件请从 [Canvas 的 Tutorial 7](https://canvas.cityu.edu.hk/courses/70602/modules/items/660997) 获取（需登录）。
 
 - **Tutorial 1**：[下载 Tutorial 1 Notebook](Downloads/Tutorial1-starter.ipynb)
 - **Tutorial 2**：[下载 Tutorial 2 Notebook](Downloads/Tutorial2-starter.ipynb)

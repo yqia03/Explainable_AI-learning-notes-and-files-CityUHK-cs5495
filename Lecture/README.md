@@ -1,6 +1,6 @@
 # Lectures（讲次资料）
 
-先沿主线阅读，再回到 Canvas 对照讲义。
+每讲先读教材和例题，遇到想追查的公式或实验再打开课件。
 
 - [Lecture 1](../chapters/01.html)：机器学习、可解释 AI、Python 与 NumPy
 - [Lecture 2](../chapters/02.html)：线性与逻辑回归、效应图和参照值

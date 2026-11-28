@@ -6,6 +6,7 @@
 - [Assignment](Assignment/)：作业导航、课程空白模板和独立学习参考，不含正式答案。
 - [Project](Project/)：课程项目说明与独立公开作品，不镜像私有项目。
 - [Tutorials](Tutorials/)：按主题索引的自拟实践和空白 Notebook。
+- [References](References/)：按讲次查课件、页码、Notebook 和论文。
 - `chapters/`：带离线目录与全文搜索的 HTML 教材。
 
 **公开作品参考**：[Bird Parts XAI](https://github.com/yqia03/bird-parts-xai)（[两分钟演示](https://yqia03.github.io/bird-parts-xai/)） · [Seaquest DQN XAI](https://github.com/yqia03/seaquest-dqn-xai)（[项目演示](https://github.com/yqia03/seaquest-dqn-xai#demo)）。两项均为团队作品，个人贡献见各仓库。
