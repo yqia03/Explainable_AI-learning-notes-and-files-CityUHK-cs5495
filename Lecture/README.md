@@ -11,5 +11,8 @@
 - [Lecture 7](../chapters/07.html)：Transformer、词元归因、CLIP
 - [Lecture 8](../chapters/08.html)：ODAM、DAAM、Attend and Excite
 - [Lecture 9](../chapters/09.html)：移除、局部函数近似、XAI 研究基础
+- [Lecture 10](../chapters/10.html)：形式语言、固定精度、全局与局部注意力、机制可解释性和栈注意力
 
 [CityUHK Canvas（需登录）](https://canvas.cityu.edu.hk/courses/70602)
+
+[Lecture 10 Resources · LLMs & Mechanistic Interpretability（需登录）](https://canvas.cityu.edu.hk/courses/70602/pages/lecture-10-resources?module_item_id=661024)
