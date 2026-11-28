@@ -383,7 +383,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="chapter-lead">先理解模型如何从数据得到预测，才能准确地追问：它为什么这样预测？本章补足后续 XAI 讨论所需的最小背景。</p>
 <article class="knowledge" id="ml-definition">
 <h3 id="reuse-week1-3">Machine Learning（机器学习）与 Feature vector（特征向量）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：输入、特征和学得的规则，是理解所有解释方法的对象。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：输入、特征和学得的规则，是理解所有解释方法的对象。</p>
 <p>如果要写程序识别手写数字，直接规定“有两个圈就是 8”很容易失败：有人把圈写得不闭合，有人把 3 写得像 8。<strong>Machine Learning（机器学习，ML）</strong>改变了解决方式：给计算机一批例子，让训练算法从数据中估计能够完成任务的规则。课件引用 Arthur Samuel（1959）的经典表述，并用计算机自我对弈学习跳棋作背景例子。“不逐条写规则”并不等于没有人编程；人仍须决定数据、模型形式、训练目标和评价方法。</p>
 <p><strong>Feature vector（特征向量）</strong>是把一个样本写成一列或一串有含义的数。对一幅 28×28 的灰度图，每个像素提供一个亮度数，把像素按固定次序排开，就得到 784 个数，即一个 784 维向量。这里“维”指每个样本包含多少个数，不是图像的物理空间维数。图像原本是二维网格，数值表示却可以是 784 维；第 4 章会把这个区别落实到 NumPy 的数组形状。</p>
 <p class="supplement">理解补充：写成 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐱</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mn>784</mn></mrow></msup></mrow></math> 表示输入由 784 个实数组成。模型写成 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>𝐱</mi><mo stretchy="false">)</mo></mrow></math>：<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> 是学得的映射，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>y</mi><mo>^</mo></mover></mrow></math> 是预测值；带帽符号提醒它是预测，不一定是真实答案。向量化保留哪些信息取决于表示方法；固定顺序展平不会自动丢掉像素值，但原来的邻接结构需要另外理解。</p>
@@ -391,7 +391,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="ml-supervised">
 <h3 id="reuse-week1-4">Supervised learning（监督学习）：Classification（分类）与 Regression（回归）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：输出究竟是类别还是数值，决定我们需要解释什么预测。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：输出究竟是类别还是数值，决定我们需要解释什么预测。</p>
 <p><strong>Supervised learning（监督学习）</strong>的训练数据同时含有输入和目标输出。对数字识别，一张图像是输入，人工确认的“3”或“8”是 <strong>Label（标签）</strong>。模型看到许多输入—标签配对后，学习对新输入给出输出。训练时给标签，使用时才可以尝试预测未知标签。</p>
 <p><strong>Classification（分类）</strong>要求选择一个离散类别；<strong>Regression（回归）</strong>要求预测连续数值。“3”和“8”虽然写成数字，但在识别任务里是类别名称，因此仍是分类；“预计寿命为多少年”才是回归。不能仅凭输出是否使用数字来区分两者。</p>
 <p class="source">课件或实验配图保留在原本地教材；公开版不镜像，公式与讲解仍可读。</p>
@@ -400,7 +400,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="ml-unsupervised">
 <h3 id="reuse-week1-5">Unsupervised learning（无监督学习）与 Representation learning（表示学习）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：帮助区分“预测给定标签”和“发现数据结构”，也解释特征可以如何产生。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：帮助区分“预测给定标签”和“发现数据结构”，也解释特征可以如何产生。</p>
 <p><strong>Unsupervised learning（无监督学习）</strong>只给训练输入，不给要预测的目标标签。例如手头有大量网页，希望知道它们自然形成哪些内容群组，但没有预先标出每页的类别。<strong>Clustering（聚类）</strong>寻找相似样本形成的组；它发现的组是否对应有用的语义，还需要人检查。</p>
 <p><strong>Dimensionality reduction（降维）</strong>在这里服务于可视化：把包含许多数值的样本映射到 2 维或 3 维，便于观察相似关系。课件右图将手写数字放在二维位置上，相似数字在图中出现聚集；上色和数字标签帮助我们读图，不表示算法训练时必定用了标签。低维图是结构的表示，不保证所有距离关系都完整保留。</p>
 <p>转录还补充了 <strong>Representation learning（表示学习）</strong>：从数据中学出更适合描述样本的表示，即寻找 <strong>Latent space（潜在空间）</strong>。直观地说，原始像素很多，学到的表示可能把对任务有用的变化组织在更少或更有结构的坐标里。这里仅建立“表示也可以学习”的概念，资料没有展开具体训练方法。</p>
@@ -409,7 +409,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="ml-deep">
 <h3 id="reuse-week1-6">Deep Learning（深度学习）与模型复杂性</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：多层网络能学复杂关系，也让“看得到计算”与“理解预测理由”之间的距离变大。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：多层网络能学复杂关系，也让“看得到计算”与“理解预测理由”之间的距离变大。</p>
 <p><strong>Deep Learning（深度学习）</strong>使用多层神经网络来学习数据中的关系。课件把它放在监督或无监督学习中介绍，因此“深度”描述的是模型结构，不是与“监督/无监督”互斥的标签。课件列出其发展条件：更好的训练方法、大规模数据，以及 <strong>GPU（图形处理器）</strong>提供的并行计算能力。</p>
 <p class="supplement">前置补充：<strong>Overfitting（过拟合）</strong>指模型把训练样本中的偶然细节也学了进去，导致训练时表现好、面对新样本却差。课件提到改善训练以抑制过拟合，但这不意味着深层网络天然不会过拟合；下一节用独立数据检查泛化。</p>
 <p>老师给出的关键直觉是：你可以逐步读出网络“乘 7、加 5、再减一个特征”等数值操作，但当这样的操作有上千万次，完整计算记录仍很难成为人能消化的理由。知道网络连接和参数，与理解它使用了“耳朵”还是“雪地背景”，是不同层面的认识。</p>
@@ -418,7 +418,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="ml-pipeline">
 <h3 id="reuse-week1-7">Training pipeline（训练流程）、Model selection（模型选择）与 Generalization（泛化）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：必须先分清训练、选设置和评估，才能理解高准确率为什么仍不足以证明模型可靠。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：必须先分清训练、选设置和评估，才能理解高准确率为什么仍不足以证明模型可靠。</p>
 <p>一条完整的训练流程先把 <strong>Training data（训练数据）</strong>转换成特征向量，再用训练算法估计 <strong>Model parameters（模型参数）</strong>，即具体决定预测的数值。<strong>Hyperparameter（超参数）</strong>则是训练过程外部选择的设置；课件用 <em>C</em> 示意不同设置，没有在此页规定 C 的具体模型含义。不要把它直接当成已经讲过的某种损失函数参数。</p>
 <p><strong>Generalization（泛化）</strong>问的是模型在新样本上是否仍有效。为此，用没有参与拟合的 <strong>Validation data（验证数据）</strong>产生预测，再与真实答案比较，得到 <strong>Evaluation measure（评价指标）</strong>。如果只在刚刚用于学习的数据上评价，模型可能仅记住例子，评价就不能回答面对新例子会怎样。</p>
 <p class="source">课件或实验配图保留在原本地教材；公开版不镜像，公式与讲解仍可读。</p>
@@ -429,7 +429,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="ml-math">
 <h3 id="reuse-week1-8">Mathematical foundations（数学基础）与 Black box（黑箱）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：这是从“会训练模型”转向“需要解释模型”的逻辑桥梁。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：这是从“会训练模型”转向“需要解释模型”的逻辑桥梁。</p>
 <p>课件把 ML 工具分成三个支柱：<strong>Linear algebra（线性代数）</strong>处理向量、矩阵及其运算；<strong>Probability and statistics（概率与统计）</strong>处理不确定性与数据规律；<strong>Optimization（优化）</strong>寻找使训练目标改善的参数。页中还列出逆矩阵、特征向量、奇异值分解、随机变量、期望和贝叶斯定理，作为后续知识背景；Week1 这里没有要求逐一推导，当前先理解各支柱的用途。</p>
 <p><strong>Black box（黑箱）</strong>在本课有两个相关语境。第一是认知上的难解释：即使知道计算公式，也不能轻易概括模型使用的语义规则。第二是方法的访问限制：最严格的黑箱设置只能给输入、拿输出，连参数都不可见，老师用模型 API 作类比。后一种设置直接限制了我们可以采取的解释方法。</p>
 <p>“数学运算是清楚的”只能保证我们知道系统如何计算；“学到的是正确特征”还要通过检查模型与数据来论证。课件的 XKCD 漫画讽刺只把数据倒入一堆线性代数、调整到答案看起来合适的做法；它用幽默引出这个缺口，并不是在否认优化与线性代数的数学基础。</p>
@@ -443,7 +443,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="chapter-lead">本课的主问题不是再造一个预测模型，而是理解现有模型的行为，并判断解释是否准确、是否对使用者有帮助。</p>
 <article class="knowledge" id="xai-shortcuts">
 <h3 id="reuse-week1-10">Shortcut learning（捷径学习）与 Debugging（调试）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：这些例子说明预测准确与使用正确依据可以分离，直接构成 XAI 的动机。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：这些例子说明预测准确与使用正确依据可以分离，直接构成 XAI 的动机。</p>
 <p>训练只奖励把答案预测对时，模型可能利用数据中的偶然线索。用 <strong>Shortcut learning（捷径学习）</strong>概括这一现象：它找到一种在现有数据里有效、却偏离预期任务依据的办法。这个名称是理解补充；课堂通过下面四个案例说明问题。</p>
 <div class="table-wrap"><table><thead><tr><th>课堂案例</th><th>希望使用的依据</th><th>模型实际依赖的线索</th><th>为什么危险</th></tr></thead><tbody>
 <tr><td>美国/俄罗斯坦克</td><td>坦克外观</td><td>拍摄光照；转录讲述为上午和下午拍摄</td><td>换拍摄条件后，线索可能失效。资料未给原始出处，作为课堂故事保留，未当作已核实历史实验。</td></tr>
@@ -456,7 +456,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-definition">
 <h3 id="reuse-week1-11">Explainable AI（可解释人工智能，XAI）与七个相关维度</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：明确本课为什么要解释预测，并避免把一种解释当成全部可靠性的证明。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：明确本课为什么要解释预测，并避免把一种解释当成全部可靠性的证明。</p>
 <p><strong>Explainable AI（可解释人工智能，XAI）</strong>关注把模型的行为和预测依据转化为人能够理解、检查的信息。本课尤其关注“模型为什么作出这次预测”，并要求能识别方法、实现方法、应用到真实模型，以及比较方法的效果与局限。它的学习目标不仅是生成一张解释图，更包括解释这张图能说明什么。</p>
 <p class="source">课件或实验配图保留在原本地教材；公开版不镜像，公式与讲解仍可读。</p>
 <div class="table-wrap"><table><thead><tr><th>维度与重要性</th><th>要理解的问题与评级理由</th></tr></thead><tbody>
@@ -473,7 +473,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-stakeholders">
 <h3 id="reuse-week1-12">Stakeholder（利益相关者）：同一个模型，为什么需要不同解释</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：解释是否有用取决于接收者要做的决定，不能只有统一的技术输出。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：解释是否有用取决于接收者要做的决定，不能只有统一的技术输出。</p>
 <p>研究人员和工程师需要找错、改进模型、理解任务并判断部署条件；医生或法官等决策者需要判断某次输出值不值得依赖；监管机构和审计人员需要检查适用性与风险；受预测影响的最终用户则可能需要知道如何改变结果。<strong>Stakeholder（利益相关者）</strong>不是额外装饰，而是解释设计的起点。</p>
 <p>课件用三个场景补足调试之外的用途。第一，释放风险预测若依赖种族或性别，解释可暴露需要审查的特征依赖，服务于 <strong>Bias detection（偏差检测）</strong>。这是一幅教学示意，不应从图中单独推导某个真实司法模型的全部机制。第二，贷款被拒时，解释可以给申请人改善结果的方向，下一块单独展开。第三，患者模型对女性竟使用“ID_num &gt; 200”判断生病，医生便有理由质疑这个子群上的预测，审批者也可以据此拒绝采用该系统。</p>
 <p>患者例子的意义在于：<strong>一个模型可以对不同群体使用不同规则</strong>。总体表现不能告诉我们每个群体都使用合理依据。课件对男性显示的是感冒与咳嗽的规则，而对女性显示的是病人编号；这里要看规则是否与任务相关，不是从图中推算实际诊断性能。</p>
@@ -483,7 +483,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-counterfactual">
 <h3 id="reuse-week1-13">Factual explanation（事实解释）、Counterfactual explanation（反事实解释）与 Recourse（补救途径）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：必须区分“为什么得出当前结果”和“怎样改变结果”，这是后续解释方法的重要分界。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：必须区分“为什么得出当前结果”和“怎样改变结果”，这是后续解释方法的重要分界。</p>
 <p><strong>Factual explanation（事实解释）</strong>围绕已经发生的预测说明其依据；<strong>Counterfactual explanation（反事实解释）</strong>则提出一个不同的输入，并问“如果输入变成这样，模型结果会不会改变”。例如，前者可能指出贷款模型当前依赖收入与还款记录；后者寻找让预测从拒绝变成批准的输入条件。</p>
 <p>在课件贷款场景中，模型的示例解释是提高薪资 50K，并在接下来 3 个月按时支付信用卡账单。按图的逻辑，先取得当前拒绝结果，再逐步调整可改变的特征、重新查询模型，直到找到能改变预测的组合。这给个人提供 <strong>Recourse（补救途径）</strong>，即回应不利预测的可能行动方向。50K 的币种与工资周期在资料中未明确，不应自行补出。</p>
 <p class="supplement">理解补充：反事实是模型中的条件比较；补救行动还要求条件可行、可改变且有现实意义。改变年龄或不可控制的属性即使能翻转模型输出，也未必构成可执行的补救。即使修改输入得到批准预测，也不构成现实机构必定批准的承诺。这一区分与上一块的因果边界相连。</p>
@@ -491,7 +491,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-good">
 <h3 id="reuse-week1-14">Good explanation（好的解释）：可理解与 Faithfulness（忠实性）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：解释需要同时对人有用、对模型真实，否则只是听起来合理的故事。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：解释需要同时对人有用、对模型真实，否则只是听起来合理的故事。</p>
 <p>“模型因为某些复杂原因给出这个答案”不是有帮助的解释；把所有计算逐项打印出来也未必有帮助。课件从人的接收方式出发，给出七项性质：</p>
 <ol>
 <li><strong>Contrastive（对比性）</strong>：能回答为何是这个结果、换一个条件是否不同。课堂用“把雪换成草，预测是否改变”说明这种提问。</li>
@@ -508,7 +508,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-map">
 <h3 id="reuse-week1-15">Interpretability（可解释性）的路线：建模前、设计中与建模后</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：后续方法可以按介入阶段、访问权限、解释范围和提问方式定位。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：后续方法可以按介入阶段、访问权限、解释范围和提问方式定位。</p>
 <p>课件给了两种整理视角。按设计方式看，<strong>By-design / Intrinsic interpretability（设计内生／内在可解释性）</strong>使模型本身便于理解；<strong>Post-hoc explanation（事后解释）</strong>则在模型已经训练或产生预测之后分析它。按解释能访问什么，事后方法又可分为模型无关与模型专用。按解释范围可以问局部或整体，按问题形式可以问事实或反事实。</p>
 <p class="source">课件或实验配图保留在原本地教材；公开版不镜像，公式与讲解仍可读。</p>
 <p>右图还保留了 <strong>Pre-modeling explainability（建模前可解释性）</strong>：包括通过 Data analysis（数据分析）查看数据、通过 Data summarization（数据概括）提炼其结构，以及用 Data transformation（数据变换）考虑如何表示它。这部分说明，理解数据也属于解释流程；图中没有提供具体算法，不能据此补称本周已经学过一套数据解释方法。</p>
@@ -518,9 +518,9 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-intrinsic">
 <h3 id="reuse-week1-16">Interpretable model（可解释模型）：Linear regression（线性回归）、Decision tree（决策树）与 Prototype（原型）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：内在可解释模型既是后续课程内容，也常充当事后解释的可读语言。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：内在可解释模型既是后续课程内容，也常充当事后解释的可读语言。</p>
 <p><strong>Linear regression（线性回归）</strong>把各特征的加权贡献相加。课件示意公式正规写作：</p>
-<div class="math-block"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Y</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo></mrow></math></div></div>
+<div class="math-block"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Y</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo></mrow></math></div></div>
 <p>其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow></math> 是第 j 个输入特征，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>β</mi><mi>j</mi></msub></mrow></math> 是其权重，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>β</mi><mn>0</mn></msub></mrow></math> 是不随输入改变的截距项。每一项 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>β</mi><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub></mrow></math> 怎样进入总输出，可以直接顺着加法看出来。要解释权重，仍要知道特征含义和尺度。</p>
 <div class="example"><h4>教学示例 · 看见每项如何改变输出</h4><p>假设一个纯教学模型为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub></mrow></math>。当 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></math>，先算两项贡献 3×4=12 和 −1，再加截距 2，预测为 13。保持 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math> 不变，把 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math> 从 4 改成 5，输出变为 16，即增加 3。这解释的是模型内的变化规则，不直接证明现实中改变该因素会造成相同效果。</p></div>
 <p><strong>Decision tree（决策树）</strong>让输入按条件逐步走向叶节点。课件图先判断 Petal.Le &lt; 2.5（花瓣长度阈值），满足则走到 setosa；不满足再判断 Petal.Wi &lt; 1.8（花瓣宽度阈值），进入另外两类。解释一次预测时，只要按实际经过的分支读出条件。原图没有明确计量单位，本笔记不自行加上单位。</p>
@@ -530,7 +530,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-agnostic">
 <h3 id="reuse-week1-17">Model-agnostic post-hoc（模型无关事后解释）：Local（局部）与 Global（全局）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：明确只有输入输出时可以做什么，以及一个样本的解释为何不能代表整个模型。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：明确只有输入输出时可以做什么，以及一个样本的解释为何不能代表整个模型。</p>
 <p><strong>Model-agnostic（模型无关）</strong>表示解释方法不依赖模型内部结构。在严格黑箱中，我们只能查询输入和输出。一个可行思路是 <strong>Perturbation（扰动）</strong>：改变输入的一个特征、像素或区域，重新请求预测，再比较结果。若某个修改使结果变化，便获得模型对该修改敏感的证据。它并没有让我们看到网络里的某个节点。</p>
 <p><strong>Local explanation（局部解释）</strong>回答某一个输入或其附近的行为；<strong>Global explanation（全局解释）</strong>概括跨数据集的平均或总体行为。对一张狗图，“这次预测依赖雪”是局部问题；“模型在整个数据集里通常依赖什么”是全局问题。对某次预测重要的线索，可能在其他样本中不重要。</p>
 <p>课堂问答给出一个完整的局部替代思路：选定需要解释的输入 → 在它附近产生若干变体 → 用黑箱分别取得预测 → 在这些输入及黑箱预测之间拟合一个简单线性回归 → 阅读这个小模型的权重，概括局部行为。这里简单模型学习的目标是<strong>黑箱预测</strong>，不一定是真实标签，因此它的任务是描述黑箱。</p>
@@ -540,7 +540,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-specific">
 <h3 id="reuse-week1-18">Model-specific post-hoc（模型专用事后解释）与 Feature visualization（特征可视化）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：可以查看内部状态时，解释对象更丰富，但仍须证明解释确实反映模型与数据。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：可以查看内部状态时，解释对象更丰富，但仍须证明解释确实反映模型与数据。</p>
 <p><strong>Model-specific（模型专用）</strong>方法使用模型结构或内部信息。在 <strong>White-box（白箱）</strong>设置中通常知道架构和参数，有时也知道训练方法，因此不仅能观察输入输出，还能检查某个内部节点的响应。它仍可解释输入特征，也可以把解释单位改为 <strong>Internal feature（内部特征）</strong>或 Node（节点）。</p>
 <p class="source">课件或实验配图保留在原本地教材；公开版不镜像，公式与讲解仍可读。</p>
 <p>老师指出一个可视化具有车轮样式；对另一个则明确表示难以辨认，并开玩笑说像有眼睛的释迦果。可保留的学习结论是：内部可视化可能出现人能识别的模式，也可能产生难以解释的纹理。不能因此断言第二个节点学到了一个确定的“释迦果概念”。</p>
@@ -549,7 +549,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="xai-memes">
 <h3 id="reuse-week1-19">Explanation pitfalls（解释的陷阱）：课堂梗图的教学作用</h3>
-<p class="rating">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这些背景图帮助辨认伪解释，但没有提供新算法或性能证据。</p>
+<p class="importance">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这些背景图帮助辨认伪解释，但没有提供新算法或性能证据。</p>
 <p>导论末尾没有新增完整方法，而是用 AI 生成的梗图重申判断标准。第 41 页左图即使声称读过大量医疗记录、给出很高置信数字，也只回答“凭感觉”，讽刺的是没有给出可检查理由；右图的解释复杂到需要另一台 AI 来翻译，讽刺的是不可理解。图中的医学数字与黑板公式都是梗图内容，不是课程实验数据或需要学习的公式。</p>
 <p>第 42 页把数学、魔法、感觉等混在一起当理由，强调自信地说出解释不等于解释正确。第 43 页左图在黑箱上开一个小窗仍看不清内部，提醒形式上的透明并不足够；右图堆满 SHAP、LIME、特征重要性、热图、PDP、ICE、UMAP、置换和消融等标签，最后却只指向一个黄色像素，讽刺方法堆砌未必带来理解。这些名称是后续方向的预览，Week1 没有讲授其完整算法。</p>
 <p>第 30 页的金融概念验证庆祝图和 HAL 图也服务于“模型能运行，相关人仍可能不理解它”的主题。老师提及校友使用线性回归、以及对不同生成模型幽默感的评价，均属于课堂轶事或个人观感，不能当作行业普遍规定或模型能力评测结论。</p>
@@ -563,7 +563,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="lead">这一章把“用代码表达想法”拆成一条可跟随的路线：先运行代码，再选择数据容器，随后组织判断、循环和函数，最后读取文件与表格。读完应能解释一个小程序如何改变数据，并能看懂后续 NumPy 实验的外层代码。以下 <code>In[n]</code> 指 Lecture1a.html 的原始代码单元编号；补入的状态分析与新例子会明确标记。</p>
 
 <article class="knowledge" id="py-why"><h3 id="reuse-week1-21">Python ecosystem（Python 生态与适用场景）</h3>
-<p class="rating">重要性：★★★☆☆ · 3/5 理解支撑｜理由：理解 Python 与科学计算库的分工，才能知道课程代码的计算能力从哪里来。</p>
+<p class="importance">重要性：★★★☆☆ · 3/5 理解支撑｜理由：理解 Python 与科学计算库的分工，才能知道课程代码的计算能力从哪里来。</p>
 <p>Python 是 General-purpose high-level programming language（通用高级编程语言）。“高级”表示用较接近问题本身的表达写程序，不必逐条安排机器指令。课件称它为“可执行的伪代码”，强调代码可读性与开发效率。它支持 Imperative programming（命令式编程：按步骤修改状态）、Object-oriented programming（面向对象编程：把数据与相关操作组织在一起）和 Functional programming（函数式编程：通过函数组合表达计算）。这些是组织程序的不同方式，并不是三种互不兼容的语言。</p>
 <p>课件列出的科学计算工具有 NumPy、SciPy、IPython；数据科学与深度学习工具有 scikit-learn、matplotlib、pandas、Keras、TensorFlow、PyTorch；网站开发举了 Django，其框架提供模板、服务器与对象和数据库表之间的映射，并介绍了 Model–View–Controller（模型—视图—控制器）这一分工思路。本课主要沿着科学计算与数据分析这条路线使用 Python。</p>
 <p>运行普通 Python 循环存在解释与对象操作的开销，因此课件指出它可能慢于 C 或 Java；这不是对任何程序都成立的固定速度排名。Python 可以调用已经编译的库，把大量底层计算交给更高效的实现，因而“用 Python 写实验”不等于“所有计算都由 Python 循环完成”。</p>
@@ -571,7 +571,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Why Python?、What is special about Python?、Applications for Python、Disadvantages of Python］</p></article>
 
 <article class="knowledge" id="py-running"><h3 id="reuse-week1-22">Interpreter and Notebook（解释器与交互式笔记本）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：运行环境和执行顺序直接决定例子能否复现。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：运行环境和执行顺序直接决定例子能否复现。</p>
 <p>Interpreter（解释器）负责执行 Python 程序。课件要求 Python 3，并提醒 Python 2.7 的代码不一定可以直接运行；终端截图中的 Python 3.5.4 是示例环境的历史版本，不是本课指定必须安装的版本。Anaconda 把 Python、常见科学计算库和包管理工具打包提供，方便在 Windows、macOS、Linux 上建立环境。</p>
 <p>可以用三种方式运行同一段代码。Interactive shell（交互式命令行），如 IPython，适合一次输入一小段并立即看结果；Script（脚本）把程序保存在 <code>hello.py</code>，再交给解释器执行；JupyterLab 把说明、代码和输出存进 <code>.ipynb</code> 文件，在浏览器中逐个 Cell（单元格）运行。</p>
 
@@ -582,7 +582,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Installing Python、Running Python、Jupyter Lab、其后嵌入的 deepdive.png 截图、CS Lab Resources］</p></article>
 
 <article class="knowledge" id="py-syntax"><h3 id="reuse-week1-23">Syntax and variables（语法与变量）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：后续分支、循环、函数和类都依赖名称绑定与缩进规则。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：后续分支、循环、函数和类都依赖名称绑定与缩进规则。</p>
 <p>Variable（变量）可以先理解为一个对象的名字。<code>name = "Bob"</code> 把名字 <code>name</code> 绑定到字符串对象。Python 区分大小写，<code>name</code> 与 <code>Name</code> 是不同名字；使用从未赋值的名称会报错。Dynamic typing（动态类型）表示无需预先声明变量类型，对象本身仍有类型，合法操作由所绑定的对象决定。</p>
 
 <p>先判断 <code>name == "George"</code>，结果为假，执行 <code>else</code> 中的语句。<code>=</code> 做赋值，<code>==</code> 做相等比较，作用不同。冒号后通过 Indentation（缩进）划定代码块；同一块的缩进必须一致。常用每级四个空格。通常一行一个语句；分号允许同一行写多个语句，例如 <code>print("Hello"); print("World")</code>，会依次输出两行。</p>
@@ -592,14 +592,14 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Python Basics、Identifiers and Variables；In[1]–In[2]］</p></article>
 
 <article class="knowledge" id="py-types"><h3 id="reuse-week1-24">Basic types（基本数据类型）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：类型决定数字计算、逻辑判断与文本操作的含义。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：类型决定数字计算、逻辑判断与文本操作的含义。</p>
 <p><code>int</code> 表示 Integer（整数），如 <code>4</code>；<code>float</code> 表示 Floating-point number（浮点数），如 <code>4.0</code>；<code>bool</code> 表示 Boolean（布尔值），只有 <code>True</code> 和 <code>False</code>；<code>str</code> 表示 String（字符串），用来保存文字。<code>int(4)</code> 与 <code>float(4)</code> 分别产生整数 4 和浮点数 4.0。教学补充：浮点数是有限精度表示，不应把所有小数运算结果都当成无限精确的数学实数。</p>
 <p>单引号与双引号都能创建字符串：<code>'a string'</code> 和 <code>"a string"</code> 内容相同。三引号可以包含真正的换行；字符串中的 <code>\n</code> 通常表示换行字符。Raw string（原始字符串）加前缀 <code>r</code>，如 <code>r'raw string\no escape chars'</code>，其中反斜线与字母 <code>n</code> 被保留，不变成换行。Notebook 显示的 <code>\\</code> 是为了表明内容中有反斜线，不表示原字符串一定有两个反斜线。</p>
 <p>相邻的字符串字面量会直接拼接：<code>"concatenate " "two string literals"</code> 得到一个字符串。不要把 <code>"4"</code> 与 <code>4</code> 混为一谈：前者是文字，后者能参与数值运算。字符串和元组一样不可原位改写单个位置；需要修改文本时通常构造一个新字符串。</p>
 <p class="source">［Lecture1a.html：Basic Types；In[3]–In[6]］</p></article>
 
 <article class="knowledge" id="py-list"><h3 id="reuse-week1-25">List and range（列表与整数范围）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：列表是本章组织多条数据和编写循环的基础容器。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：列表是本章组织多条数据和编写循环的基础容器。</p>
 <p>List（列表）是按顺序保存多个对象、允许修改内容的容器。它能混合保存不同类型，也能包含另一张列表。课件 <code>myList = ['abcd', 786, 2.23]</code> 中，<code>myList[0]</code> 返回 <code>'abcd'</code>：Index（索引）从 0 开始，所以索引 1 才是第二项。</p>
 <p><code>range(start, stop, step)</code> 表达一个整数序列：从 <code>start</code> 开始，每次增加 <code>step</code>，<strong>不包含终点 <code>stop</code></strong>。省略起点时为 0，省略步长时为 1。因此 <code>list(range(5))</code> 得到 <code>[0, 1, 2, 3, 4]</code>；<code>list(range(2, 12, 3))</code> 得到 <code>[2, 5, 8, 11]</code>，下一项 14 已越过终点。步长不能为 0。</p>
 <p class="note">课件注释有时把 <code>range</code> 称为“数字列表”，但 Python 3 中它本身是范围对象，所以 <code>print(range(5))</code> 显示 <code>range(0, 5)</code>；调用 <code>list(...)</code> 才真正收集成列表。</p>
@@ -609,7 +609,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Lists；In[7]–In[16]］</p></article>
 
 <article class="knowledge" id="py-sequence"><h3 id="reuse-week1-26">Tuple, slicing and unpacking（元组、切片与解包）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：索引边界与拆分数据的规则会继续用于函数和 NumPy 数组。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：索引边界与拆分数据的规则会继续用于函数和 NumPy 数组。</p>
 <p>Tuple（元组）也是有顺序的容器，但其位置绑定不能被修改。<code>(1, 2, 'three')</code> 和 <code>4, 5, 6</code> 都是元组；只有一项时要写 <code>(1,)</code>，因为 <code>(1)</code> 只是给整数加了括号。教学澄清：“不可变”指元组自身的位置不能改指向别的对象；如果某个位置保存的是列表，该列表内部仍可能变化，因此不要把元组理解成把所有嵌套数据彻底冻结。</p>
 <p>字符串、列表和元组都是 Sequence（序列），共享很多操作。<code>s[start:stop:step]</code> 称为 Slice（切片）：取从起点开始、终点之前、按步长经过的元素。负索引从末尾算，<code>-1</code> 是最后一项；省略终点表示取到末尾。</p>
 <div class="table-wrap"><table><thead><tr><th>原例</th><th>选择过程</th><th>结果</th></tr></thead><tbody>
@@ -620,7 +620,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Tuples、Operators on sequences、Tuple packing and unpacking；In[17]–In[27]、In[47]］</p></article>
 
 <article class="knowledge" id="py-string-methods"><h3 id="reuse-week1-27">String methods and formatting（字符串方法与格式化）</h3>
-<p class="rating">重要性：★★★☆☆ · 3/5 理解支撑｜理由：读取文本、处理字段和解释程序输出时需要这些基本操作。</p>
+<p class="importance">重要性：★★★☆☆ · 3/5 理解支撑｜理由：读取文本、处理字段和解释程序输出时需要这些基本操作。</p>
 <p>Method（方法）是通过对象调用的操作，例如 <code>text.split(',')</code>。点号左侧是对象，右侧是它提供的方法。字符串方法通常返回结果或新字符串，不会原位改变原文字。</p>
 <div class="table-wrap"><table><thead><tr><th>操作与原例</th><th>作用与结果</th></tr></thead><tbody>
 <tr><td><code>"112211".count("11")</code></td><td>统计不重叠的出现次数，得到 2。</td></tr><tr><td><code>"this.com".endswith(".com")</code><br><code>"wxyz".startswith("wx")</code></td><td>判断结尾与开头，均为 <code>True</code>。</td></tr><tr><td><code>"abc".find("c")</code></td><td>第一次出现的位置是 2；教学补充：找不到返回 -1。</td></tr><tr><td><code>",".join(['a', 'b', 'c'])</code></td><td>以逗号连接三个字符串，得到 <code>'a,b,c'</code>。</td></tr><tr><td><code>"aba".replace("a", "d")</code></td><td>把所有 a 替换成 d，得到 <code>'dbd'</code>。</td></tr><tr><td><code>"a,b,c".split(',')</code></td><td>按逗号拆开，得到 <code>['a', 'b', 'c']</code>。</td></tr><tr><td><code>"  abc    ".strip()</code></td><td>移除两端空白，得到 <code>'abc'</code>；<code>lstrip</code> 只处理左端，<code>rstrip</code> 只处理右端。</td></tr>
@@ -631,7 +631,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：String methods；In[28]–In[30]］</p></article>
 
 <article class="knowledge" id="py-dict"><h3 id="reuse-week1-28">Dictionary（字典）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：字典既组织有名称的数据，也支撑课堂重点讲解的模型参数配置。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：字典既组织有名称的数据，也支撑课堂重点讲解的模型参数配置。</p>
 <p>列表回答“第几个”，Dictionary（字典）回答“哪个名称或键”。它存储 Key–value pair（键值对）：一个键对应一个值。课件把它类比为 Associative array（关联数组）或 Hash table（哈希表）。例如：</p>
 
 <p>这里 <code>42</code> 是键，不是“第 42 项”的位置；<code>'name' in mydict</code> 检查键是否存在，不检查值是否出现。直接读取不存在的键会产生 <code>KeyError</code>。课件列出字符串、数字、元组可以做键；教学澄清：准确条件是 Hashable（可哈希），即能用稳定的哈希值支持查找。普通字符串、数值和全由可哈希元素组成的元组满足此条件，列表以及含列表的元组不满足。</p>
@@ -640,7 +640,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Dictionaries；In[31]–In[39]］</p></article>
 
 <article class="knowledge" id="py-operators"><h3 id="reuse-week1-29">Arithmetic and logical operators（算术与逻辑运算符）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：表达计算与条件时，运算符的准确含义决定程序结果。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：表达计算与条件时，运算符的准确含义决定程序结果。</p>
 <p>数值上的 <code>+</code>、<code>-</code>、<code>*</code> 分别是加、减、乘；<code>**</code> 是幂，<code>%</code> 是余数；<code>/</code> 是除法，<code>//</code> 是 Floor division（向下取整除法）。课件的三个输出需要一起比较：</p>
 
 <p><code>6 // 4.0</code> 虽然数值是整数 1，结果仍以浮点数 1.0 表示。<code>x += 1</code> 在本章数值例子中表示更新为原来的 <code>x + 1</code>；类似有 <code>-=</code>、<code>*=</code>、<code>/=</code>、<code>%=</code>、<code>**=</code>、<code>//=</code>。不要把这类更新和相等判断混淆。</p>
@@ -648,7 +648,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Operators；In[40]–In[43]］</p></article>
 
 <article class="knowledge" id="py-identity"><h3 id="reuse-week1-30">Identity and equality（对象身份与值相等）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：理解赋值是否共享对象，是后续 NumPy 视图与副本问题的前置基础。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：理解赋值是否共享对象，是后续 NumPy 视图与副本问题的前置基础。</p>
 <p><code>==</code> 问“值是否相等”，<code>is</code> 问“是否同一个对象”。两个名字可以指向同一张列表；也可以各指向一张内容相同的列表。看课件的步骤：</p>
 
 <p>教学示例：继续执行 <code>y[0] = 99</code>，<code>x</code> 也会显示 <code>[99, 2, 3]</code>，因为改动发生在共同指向的对象上；<code>z</code> 仍为 <code>[1, 2, 3]</code>。但若写 <code>y = [7, 8]</code>，只是把名字 <code>y</code> 重新绑定，<code>x</code> 不会随之换成新列表。</p>
@@ -656,14 +656,14 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Identity；In[44]–In[46]；后续联系来自 Week1_lecture1a_transcript.txt 21:38–25:59］</p></article>
 
 <article class="knowledge" id="py-set"><h3 id="reuse-week1-31">Set（集合）</h3>
-<p class="rating">重要性：★★★☆☆ · 3/5 理解支撑｜理由：去重以及比较两组成员时，集合比逐项写判断更贴近问题。</p>
+<p class="importance">重要性：★★★☆☆ · 3/5 理解支撑｜理由：去重以及比较两组成员时，集合比逐项写判断更贴近问题。</p>
 <p>Set（集合）保存不重复的成员，关注成员是否存在，而不是第几次出现或处于哪个位置。课件把 <code>[1, 2, 2, 2, 4, 5, 5]</code> 转为 <code>set(...)</code>，得到成员 <code>{1, 2, 4, 5}</code>。原列表中出现三次的 2，在集合中只留一个成员。</p>
 
 <p>集合的展示顺序不应当被当成位置承诺；需要保留重复次数或原始次序时，不可直接用集合替换列表。教学补充：空集合写 <code>set()</code>，因为 <code>{}</code> 是空字典；普通集合成员也需要可哈希。</p>
 <p class="source">［Lecture1a.html：Sets；In[48]–In[51]］</p></article>
 
 <article class="knowledge" id="py-conditions"><h3 id="reuse-week1-32">Conditional statements（条件语句）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：条件分支决定程序在不同输入下选用哪条处理路径。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：条件分支决定程序在不同输入下选用哪条处理路径。</p>
 <p><code>if–elif–else</code> 按顺序测试条件：第一个真条件对应的分支执行之后，跳过这组剩余分支；都不满足才进入 <code>else</code>。课件前面通过元组解包把 <code>x</code> 设为 1，所以如下代码输出 <code>baz</code>。</p>
 
 <p>Nested if（嵌套条件）是在某个分支内部再判断。课件先检查 <code>x &gt; 1</code>，如果为真再分辨是否等于 2；因为此处 <code>x=1</code>，外层已不满足，直接执行外层 <code>else</code>。<code>else</code> 与哪一个 <code>if</code> 配对，由缩进层级决定。</p>
@@ -671,7 +671,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Conditional Statements；In[52]–In[56]，变量前态见 In[47]］</p></article>
 
 <article class="knowledge" id="py-loops"><h3 id="reuse-week1-33">Iteration and loop control（遍历与循环控制）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：批量处理样本、组合实验参数都要把单次操作重复应用到数据上。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：批量处理样本、组合实验参数都要把单次操作重复应用到数据上。</p>
 <p><code>for item in sequence:</code> 每次取出一个值，执行一次缩进内的语句。课件 <code>for n in range(1, 6, 2)</code> 依次打印 1、3、5，仍不包含 6。默认拿到的是值，而不是索引；需要两者一起使用时用 <code>enumerate</code>。</p>
 
 <p><code>enumerate</code> 提供 <code>(索引, 值)</code>，两个循环变量通过解包接收。<code>zip</code> 把相同位置的项配成一对，<code>list(zip(x, y))</code> 可收集出 <code>[('a','A'), ('b','B'), ('c','C')]</code>。教学补充：默认 <code>zip</code> 在较短输入耗尽时停止，如果两列必须逐项对应，应先确认它们长度符合预期。遍历字典的键和值可写 <code>for key, val in x.items():</code>，课件依次得到 a–1、b–2、c–3。</p>
@@ -682,7 +682,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Loops；In[57]–In[64]］</p></article>
 
 <article class="knowledge" id="py-comprehension"><h3 id="reuse-week1-34">List comprehension（列表推导式）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：它是清楚表达“逐项变换并筛选”的常见写法。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：它是清楚表达“逐项变换并筛选”的常见写法。</p>
 <p>当循环的目标只是“把每个元素处理后收进新列表”，可以使用 List comprehension（列表推导式）。读的时候先看 <code>for</code> 从哪里取数据，再看可选的 <code>if</code> 是否保留，最后看最前面的表达式如何产生结果。</p>
 
 <p>例如取到第一个 1，计算 4 并加入新列表；接下来取到 2，计算 8，依次推进。原列表不因这个过程而改变，重复元素仍逐次处理。</p>
@@ -690,7 +690,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：List Comprehension；In[65]–In[67]；乘法与输出已独立核算］</p></article>
 
 <article class="knowledge" id="py-functions"><h3 id="reuse-week1-35">Function and arguments（函数与参数）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：函数把可复用的计算与输入约定封装起来，是调用模型和分析库的基础。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：函数把可复用的计算与输入约定封装起来，是调用模型和分析库的基础。</p>
 <p>Function（函数）接收输入、执行一组步骤、返回结果。<code>def</code> 后是函数名和参数，冒号后是函数体。下面是课件的完整函数：</p>
 
 <p><code>a</code> 没有默认值，调用时必须提供；<code>b</code>、<code>c</code> 有默认值，可以省略。第一行字符串是 Docstring（文档字符串），用来解释函数；<code>help(sum3)</code> 会显示参数形式与说明，IPython 的 <code>? sum3</code> 也能显示帮助，但后者属于交互环境语法，不能原样当作普通 Python 脚本语句。</p>
@@ -699,7 +699,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Functions；In[68]–In[71]、In[74]–In[75]］</p></article>
 
 <article class="knowledge" id="py-unpack-args"><h3 id="reuse-week1-36">Argument unpacking（实参解包）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：教师明确联系模型超参数配置与实验记录，是把基础容器用于机器学习实验的关键连接。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：教师明确联系模型超参数配置与实验记录，是把基础容器用于机器学习实验的关键连接。</p>
 <p>当一组输入已经保存在列表或字典中，没有必要手工逐个取出来再调用函数。调用位置的 <code>*</code> 展开一组位置参数，<code>**</code> 展开一组关键字参数：</p>
 
 <p>两个调用恰好都得到 8，但参数绑定不同：列表按顺序匹配；字典按键名称匹配。对于加法，交换 a 和 b 不改变和；对于其他函数，顺序不同往往会改变结果。转录 01:32 把第三个名字也转成了 B，应结合代码理解为 <code>c=2</code>。</p>
@@ -708,7 +708,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：In[72]–In[73]；Week1_lecture1a_transcript.txt 00:38–03:33］</p></article>
 
 <article class="knowledge" id="py-classes"><h3 id="reuse-week1-37">Class and instance（类与实例）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：机器学习库常以模型对象组织数据和操作，需要理解对象各自保存什么状态。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：机器学习库常以模型对象组织数据和操作，需要理解对象各自保存什么状态。</p>
 <p>Class（类）描述一类对象具有的数据和行为；Instance（实例）是按这个定义创建出的具体对象。可以把下面的类理解成“自带追加操作的列表盒子”：每个盒子保存自己的列表，类同时记录总共创建过多少个盒子。</p>
 
 <p><code>__init__</code> 在新对象初始化时运行；课件称其为 constructor（构造方法），这里精确理解为初始化方法。<code>self</code> 指向当前实例：调用 <code>c.appendx(1)</code> 时，Python 自动把 <code>c</code> 交给 <code>self</code>，把 1 交给 <code>b</code>。第一次创建 <code>c</code> 后，<code>c.x</code> 是 <code>[0]</code>；追加两次后成为 <code>[0,1,2]</code>，并产生 <code>app</code> 属性。</p>
@@ -718,7 +718,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Classes、Instance variable rules；In[76]–In[80]；术语核验：<a href="https://docs.python.org/3/tutorial/classes.html#method-objects">Python 类教程</a>］</p></article>
 
 <article class="knowledge" id="py-inheritance"><h3 id="reuse-week1-38">Inheritance and attribute conventions（继承与属性约定）</h3>
-<p class="rating">重要性：★★★☆☆ · 3/5 理解支撑｜理由：理解继承有助于读懂库中扩展已有模型或容器的写法。</p>
+<p class="importance">重要性：★★★☆☆ · 3/5 理解支撑｜理由：理解继承有助于读懂库中扩展已有模型或容器的写法。</p>
 <p>Inheritance（继承）让子类沿用父类属性与行为，再补充或改写特定部分。课件 <code>MyListAll(MyList)</code> 除当前列表 <code>x</code> 外，还用 <code>allx</code> 保留曾经加入的值：</p>
 
 <p>子类的 <code>__init__</code> 覆盖同名方法，因此代码明确调用父类初始化，创建 <code>x</code> 并更新计数；否则不会仅因为“继承了父类”就自动执行这段父类初始化。子类 <code>appendx</code> 先把值加入 <code>allx</code>，再调用父类方法更新 <code>x</code>。</p>
@@ -728,7 +728,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：More on Classes、Inheritence、Multiple inheritence；In[81]；补充核验：<a href="https://docs.python.org/3/tutorial/classes.html#inheritance">Python 继承教程</a>］</p></article>
 
 <article class="knowledge" id="py-special"><h3 id="reuse-week1-39">Special methods and introspection（特殊方法与对象自省）</h3>
-<p class="rating">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这些接口帮助查看或定制对象，但不是本周数值计算的主要步骤。</p>
+<p class="importance">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这些接口帮助查看或定制对象，但不是本周数值计算的主要步骤。</p>
 <p>Special method（特殊方法）让自己的对象参与语言内置行为。课件列出 <code>__str__</code> 用于提供易读文字表示，<code>__del__</code> 与对象终结有关。原代码的 <code>...</code> 是占位，没有提供真正的方法实现，不能把它当成完整可用的类功能。</p>
 <p class="note"><strong>Python 3 校正：</strong>In[82] 的 <code>__cmp__</code> 属于 Python 2 的比较接口，在 Python 3 中不再被比较运算自动使用；需要时应实现 <code>__eq__</code>、<code>__lt__</code> 等对应比较方法。［外部核验：<a href="https://docs.python.org/3/whatsnew/3.0.html#ordering-comparisons">Python 3.0 比较规则变更</a>］</p>
 <div class="example"><h4>教学示例 · 让对象打印出易读文字</h4><p><code>print(item)</code>需要对象的可读字符串表示，因此使用 <code>__str__</code> 的返回值。该方法必须返回字符串，而不是只在方法内部打印；<code>str(item)</code>也会取得同样的文字。</p></div>
@@ -737,7 +737,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Class methods &amp; Built-in Attributes；In[82]–In[84]］</p></article>
 
 <article class="knowledge" id="py-files"><h3 id="reuse-week1-40">File I/O（文件输入与输出）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：数据和结果需要在程序运行之外保存，文件读写连接内存与持久存储。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：数据和结果需要在程序运行之外保存，文件读写连接内存与持久存储。</p>
 <p>File I/O（文件输入与输出）就是读入和写出文件。<code>open</code> 创建文件对象，模式 <code>'w'</code> 表示写文本，<code>'r'</code> 表示读文本。<code>with</code> 在代码块结束时自动关闭文件，包括块内出现异常的情况。以下沿用课件内容，并补上明确的 UTF-8 编码：</p>
 
 <p><code>write</code> 写入一个字符串，<code>writelines</code> 依次写入多个字符串，后者<strong>不会自动在每项后添加换行</strong>，所以例子显式带上 <code>\n</code>。教学边界：<code>'w'</code> 会覆盖已有同名文件；相对路径依据程序的当前工作目录解释，未必就是你正在看的文档目录。</p>
@@ -746,7 +746,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：File I/O；In[85]–In[89]］</p></article>
 
 <article class="knowledge" id="py-pickle"><h3 id="reuse-week1-41">Pickle serialization（Pickle 对象序列化）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：保存对象与正确恢复对象，是复用实验状态的基本方法之一。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：保存对象与正确恢复对象，是复用实验状态的基本方法之一。</p>
 <p>Serialization（序列化）把内存对象转换为可保存的数据形式，反向过程恢复对象。课件用 <code>pickle</code> 保存 <code>MyList(0)</code>，使下一次读取后仍能访问其 <code>x</code> 属性。<code>import pickle</code> 导入模块，使程序能调用它提供的函数。</p>
 
 <p>这里 <code>b</code> 表示 Binary（字节模式）：<code>wb</code> 写字节，<code>rb</code> 读字节。课件称其变成“字符串表示”，准确说应是保存对象结构的字节流，不是给人阅读的普通文字。直接 <code>print(mylist2)</code> 在本例会出现类名及对象表示；其中看似内存地址的部分随运行变化，不应写死为预期数值。</p>
@@ -754,7 +754,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Saving Objects with Pickle；In[90]–In[91]、cPickle 段落］</p></article>
 
 <article class="knowledge" id="py-exceptions"><h3 id="reuse-week1-42">Exception handling（异常处理）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：区分不同失败原因，才能知道程序是否真正完成读入任务。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：区分不同失败原因，才能知道程序是否真正完成读入任务。</p>
 <p>Exception（异常）表示运行过程中发生了无法按原路径继续的情况，比如文件不存在。<code>try</code> 放可能失败的操作；<code>except</code> 接住所匹配的异常；<code>else</code> 在 <code>try</code> 正常完成时执行；<code>finally</code> 在离开此处理结构前执行收尾操作，通常不论成功或异常。</p>
 <p>课件 In[92] 捕获所有异常并打印 <code>No file!</code>，然后打印 <code>Bye!</code>。<strong>这份输出本身不能证明失败原因一定是文件缺失</strong>：该例还用文本模式 <code>'r'</code> 读取 pickle，文件存在时也可能因模式或内容问题失败。这里保留其展示控制流的意图，用一个明确标注的修正版演示“确实是文件不存在”的分支：</p>
 
@@ -762,7 +762,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="source">［Lecture1a.html：Exception Handling；In[92]；字节模式核验见上一节 Python pickle 文档］</p></article>
 
 <article class="knowledge" id="py-pandas"><h3 id="reuse-week1-43">pandas DataFrame（pandas 数据框）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：表格是常见机器学习数据入口，读入、筛选与列统计可以组成最小分析过程。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：表格是常见机器学习数据入口，读入、筛选与列统计可以组成最小分析过程。</p>
 <p>pandas 是用于 Data wrangling（数据整理）与分析的 Python 库。DataFrame（数据框）可以理解成有行索引和列名称的表格，类似电子表格；不同列可以有不同数据类型，例如姓名是文本、年龄是数值。课件通过 <code>import pandas as pd</code> 导入模块，并用较短的别名 <code>pd</code> 调用功能。</p>
 <p><code>df = pd.read_csv('mycsv.csv')</code> 从 Comma-separated values（逗号分隔值，CSV）文件读取表格。<strong>Week1 文件夹没有提供 <code>mycsv.csv</code></strong>，但 HTML 保留了完整的四行输出，所以可以根据已展示的结果学习操作：</p>
 <div class="table-wrap"><table><thead><tr><th>行索引</th><th>Name</th><th>Location</th><th>Age</th></tr></thead><tbody><tr><td>0</td><td>John</td><td>New York</td><td>24</td></tr><tr><td>1</td><td>Anna</td><td>Paris</td><td>13</td></tr><tr><td>2</td><td>Peter</td><td>Berlin</td><td>53</td></tr><tr><td>3</td><td>Linda</td><td>London</td><td>33</td></tr></tbody></table></div>
@@ -785,7 +785,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-array">
 <h3 id="reuse-week1-45">ndarray（多维数组）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：数组的形状、维数与元素类型决定后续所有索引和运算的含义。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：数组的形状、维数与元素类型决定后续所有索引和运算的含义。</p>
 <p><strong>NumPy（数值计算库）</strong>提供 <code>ndarray</code>，可以把许多同类型数值放进一个有规则形状的对象。与把每个数单独命名相比，数组让我们直接表达“把整列数据减去某个值”。二维数组可以表示矩阵；更高维数组则能同时保留多个轴。</p>
 
 <p><strong>Shape（形状）</strong>列出每个轴的长度；<strong>Dimension / axis（维数／轴）</strong>中的“维数”在这里是轴的数量，而不是元素的数量。因此这个数组是二维、包含 15 个数，并不是“15 维数组”。<code>size</code>等于形状中各长度的乘积。<strong>Data type（数据类型，dtype）</strong>规定每个元素如何保存：课件的整数数组输出为 <code>int64</code>，不能由此把所有 NumPy 数组都理解成这种类型。</p>
@@ -795,7 +795,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-creation">
 <h3 id="reuse-week1-46">Array creation（数组创建）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：初始化方式决定起始数据是否可用，以及代码能否正确表达计算意图。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：初始化方式决定起始数据是否可用，以及代码能否正确表达计算意图。</p>
 <p>已经有一组数时，用列表创建；已有表格结构时，用长度一致的嵌套列表创建。课件的 <code>np.array([[1.1,2,3],[4,5,6]])</code>包含一个小数，为了统一元素类型，结果中的整数也以浮点数保存，得到 <code>[[1.1,2.,3.],[4.,5.,6.]]</code>。</p>
 <div class="table-wrap"><table><thead><tr><th>表达式</th><th>创建什么</th><th>适合的起点</th></tr></thead><tbody>
 <tr><td><code>np.array([1,2,3,4])</code></td><td>形状 <code>(4,)</code>的一维数组</td><td>数据值已经给定</td></tr>
@@ -810,7 +810,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-spacing">
 <h3 id="reuse-week1-47">Linear and logarithmic spacing（线性间隔与对数间隔）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：生成数值网格是绘图和尝试模型参数的直接工具，端点及步长错误会改变实验范围。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：生成数值网格是绘图和尝试模型参数的直接工具，端点及步长错误会改变实验范围。</p>
 <p><code>arange</code>主要指定步长；<code>linspace</code>主要指定点数。<code>np.arange(0,5,0.5)</code>从 0 开始每次加 0.5，在 5 之前停止，结果是 0 到 4.5 的 10 个数。<code>np.linspace(0,1,10)</code>默认包含两端，一共 10 个点，因此中间只有 9 个间隔，步长是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo stretchy="false">)</mo><mo>/</mo><mo stretchy="false">(</mo><mn>10</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>/</mo><mn>9</mn></mrow></math>。这说明“10 个点”和“10 段”不是一回事。</p>
 <p><strong>教学补充：</strong>若希望从 0 到 1、包含端点且每次增加 0.1，应使用 <code>np.linspace(0,1,11)</code>。转录 06:13 提到“每次 0.1”的用途，但不能把这个数值套在课件的 10 点例子上。</p>
 <p><code>np.logspace(-3,3,13)</code>则先把指数从 −3 到 3 等分成 13 个点，再以 10 为底取幂。指数间隔为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mo>/</mo><mn>12</mn><mo>=</mo><mn>0.5</mn></mrow></math>，所以数值依次为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>,</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2.5</mn></mrow></msup><mo>,</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>,</mo><mi>…</mi><mo>,</mo><msup><mn>10</mn><mn>3</mn></msup></mrow></math>，相邻数的<strong>比值</strong>都是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mn>0.5</mn></mrow></msup><mo>≈</mo><mn>3.1623</mn></mrow></math>，相邻数的差并不相同。</p>
@@ -820,7 +820,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-index">
 <h3 id="reuse-week1-48">Indexing, slicing and masks（索引、切片与掩码）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：选择的元素及保留的轴决定取出的数据是否仍符合后续计算的要求。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：选择的元素及保留的轴决定取出的数据是否仍符合后续计算的要求。</p>
 <p>NumPy 从 0 编号。一维数组的 <code>a[2]</code>取第三个数；<code>a[2:5]</code>取索引 2、3、4；<code>a[0:5:2]</code>取索引 0、2、4。对于 <code>a=np.array([1,2,3,4,5])</code>，三者分别得到 <code>3</code>、<code>[3,4,5]</code>、<code>[1,3,5]</code>。末端索引不包含在切片内；<code>for item in a</code>依次遍历这些元素。</p>
 <p>二维数组在逗号两边分别写行、列。独立的整数索引选定一个位置并去掉那个轴；切片保留一个范围和相应的轴。</p>
 
@@ -831,7 +831,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-tensor">
 <h3 id="reuse-week1-49">Tensor indexing（多维数组索引）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：更高维数据仍沿用同一套轴规则，理解后无需把三维数组视为全新语法。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：更高维数据仍沿用同一套轴规则，理解后无需把三维数组视为全新语法。</p>
 <p>本课把三维数组称为 <strong>Tensor（张量）</strong>。<code>np.arange(24).reshape(3,2,4)</code>可以看成“3 组，每组 2 行，每行 4 个数”。形状乘积 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>24</mn></mrow></math>确保没有丢失或增加元素。默认排列中最后一个索引变化最快：先填满一行，再换行，最后换组。</p>
 
 <p><code>b[:,1,:]</code>固定中间轴，保留第一和第三个轴，形状因而是 <code>(3,4)</code>。<code>b[1,:]</code>未写出的末尾轴等价于全选。<code>for s in b</code>总是沿第一个轴取值，这里每次拿到一个 2×4 数组，一共三次；“沿第一个轴遍历”和“内存中最后索引变化最快”说的是不同事情。</p>
@@ -840,7 +840,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-shape">
 <h3 id="reuse-week1-50">Reshape and transpose（重塑与转置）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：重塑、展平与转置改变数据组织方式，但不能相互替代。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：重塑、展平与转置改变数据组织方式，但不能相互替代。</p>
 <p>假设 <code>a=[[1,2,3],[4,5,6]]</code>。<code>a.ravel()</code>按默认顺序展平为 <code>[1,2,3,4,5,6]</code>。<code>a.reshape(3,2)</code>按这条顺序重新分组，得到 <code>[[1,2],[3,4],[5,6]]</code>。<code>a.transpose()</code>则交换行列，得到 <code>[[1,4],[2,5],[3,6]]</code>：原位置 <code>(i,j)</code>变成 <code>(j,i)</code>。后两者形状相同，元素布局却不同。</p>
 <div class="table-wrap"><table><thead><tr><th>操作</th><th>形状</th><th>是否直接改变变量 a 的形状</th></tr></thead><tbody>
 <tr><td><code>a.ravel()</code></td><td><code>(6,)</code></td><td>否，返回结果</td></tr>
@@ -854,7 +854,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-join">
 <h3 id="reuse-week1-51">Concatenation and stacking（拼接与堆叠）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：合并数据时必须确定是延长原来的轴，还是把一维数据组织成多列。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：合并数据时必须确定是延长原来的轴，还是把一维数据组织成多列。</p>
 <p>对于 <code>a=[1,2,3]</code>、<code>b=[4,5,6]</code>，<code>np.concatenate((a,b))</code>接在同一个轴上，得到形状 <code>(6,)</code>的 <code>[1,2,3,4,5,6]</code>。这里外层圆括号将两个数组作为一组传入。</p>
 <p><code>np.c_[a,b]</code>把两个一维数组当作两列并排，得到 <code>[[1,4],[2,5],[3,6]]</code>，形状是 <code>(3,2)</code>。<code>np.r_[a,b]</code>在课件这个一维例子里得到形状 <code>(6,)</code>，并不会自动生成形状 <code>(1,6)</code>的二维行向量。</p>
 <p>课件再用两个 2×2 数组示范：若 A 全为 1，B 全为 2，<code>np.vstack((A,B))</code>上下堆起来，形状为 <code>(4,2)</code>，前两行是 1、后两行是 2；<code>np.hstack((A,B))</code>左右拼起来，形状为 <code>(2,4)</code>，每一行是 <code>[1,1,2,2]</code>。</p>
@@ -864,7 +864,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-elementwise">
 <h3 id="reuse-week1-52">Elementwise operations（逐元素运算）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：把逐元素乘法误当成矩阵乘法会直接改变模型计算，而代码可能仍能运行。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：把逐元素乘法误当成矩阵乘法会直接改变模型计算，而代码可能仍能运行。</p>
 <p>逐元素运算把运算符分别应用于对应位置。课件令 <code>a=[20,30,40,50]</code>，<code>b=np.arange(4)</code>，则 <code>a-b</code>是 <code>[20,29,38,47]</code>，因为依次计算 20−0、30−1、40−2、50−3。<code>b**2</code>得到 <code>[0,1,4,9]</code>；<code>10*np.sin(a)</code>先对每个元素取正弦，再乘 10（正弦函数的输入按弧度解释）。</p>
 <p>比较也逐元素进行：<code>a&lt;35</code>得到 <code>[True,True,False,False]</code>，因此可以接到前面的布尔掩码筛选。<strong>Hadamard product（哈达玛积）</strong>就是形状对应的逐元素乘积，在 NumPy 中使用 <code>*</code>。</p>
 
@@ -874,7 +874,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-reduction">
 <h3 id="reuse-week1-53">Reduction along an axis（沿轴归约）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：统计量是否对应一行、一列或整个数据集，取决于被归约的轴。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：统计量是否对应一行、一列或整个数据集，取决于被归约的轴。</p>
 <p><strong>Reduction（归约）</strong>将一组数汇总成更少的数。对 <code>a=[[1,2,3],[4,5,6]]</code>，<code>a.sum()</code>把 6 个数相加得到 21；<code>a.min()</code>与<code>a.max()</code>分别给出 1、6。若只想汇总一个方向，则明确指定 <code>axis</code>。</p>
 <p><code>a.sum(axis=0)</code>沿第 0 轴（行方向）累加，把两个行位置合在一起，所以每列保留一个结果：<code>[1+4,2+5,3+6]=[5,7,9]</code>。<code>a.sum(axis=1)</code>沿第 1 轴（列方向）累加，把每一行里的列位置合起来，得到 <code>[1+2+3,4+5+6]=[6,15]</code>。</p>
 <p>记忆方式是<strong>“axis 指被消去的那个轴”</strong>。从形状 <code>(2,3)</code>出发，沿 axis 0 求和后留下长度 3；沿 axis 1 求和后留下长度 2。课件“sum over rows”表示跨越各行把值加起来，不是“得到每一行的和”。</p>
@@ -884,7 +884,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-routines">
 <h3 id="reuse-week1-54">Numerical function families（常用数值函数族）</h3>
-<p class="rating">重要性：★★★☆☆ · 3/5 理解支撑｜理由：认识这些函数的输入输出目的，能在实现计算时找到合适工具；本课仅做接口概览。</p>
+<p class="importance">重要性：★★★☆☆ · 3/5 理解支撑｜理由：认识这些函数的输入输出目的，能在实现计算时找到合适工具；本课仅做接口概览。</p>
 <p>课件列出以下函数作为查找工具的入口。下面按任务解释其作用，例子是帮助理解的教学补充；参数细节不属于本讲展开范围。</p>
 <div class="table-wrap"><table><thead><tr><th>函数</th><th>回答的问题与区别</th></tr></thead><tbody>
 <tr><td><code>min, max; argmin, argmax</code></td><td>前两者求最小／最大值，后两者求对应位置。例如 <code>[3,1,4]</code>的最小值是 1，最小值索引是 1；最大值是 4，索引是 2。</td></tr>
@@ -901,7 +901,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-broadcast">
 <h3 id="reuse-week1-55">Broadcasting（广播）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：广播能简化批量计算，也会让原本想做向量相加的代码静默生成矩阵。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：广播能简化批量计算，也会让原本想做向量相加的代码静默生成矩阵。</p>
 <p>当两个数组形状不同，NumPy 会尝试让它们按兼容规则做逐元素运算。先把形状<strong>从右端对齐</strong>；缺失的左侧维度按长度 1 看待；每一对维度必须“相等，或其中一个为 1”。长度 1 的轴在概念上重复使用同一组数据。如果有一对既不同又都不是 1，就报错。</p>
 
 <p>第三个例子尤其容易误解：<code>b</code>形状为 <code>(3,)</code>，不是二维的 <code>(1,3)</code>，但广播比较时会临时按 <code>(1,3)</code>对齐。它与 <code>(2,1)</code>组合后输出 <code>(2,3)</code>。程序不会因为“你原本期待向量”而报警。老师用“函数返回一维向量，但已保存的数据是列向量”的情境说明：形状兼容只说明 NumPy 能计算，不说明计算符合你的目标。</p>
@@ -913,9 +913,9 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-vectors">
 <h3 id="reuse-week1-56">Column vectors and matrices（列向量与矩阵）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：课程以列向量组织数学表达；尺寸和列的含义是理解后续乘积的前提。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：课程以列向量组织数学表达；尺寸和列的含义是理解后续乘积的前提。</p>
 <p>本课采用 <strong>Column vector（列向量）</strong>约定，把一个数据样本的特征竖着排。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐱</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>d</mi></mrow></msup></mrow></math>表示 x 有 d 个实数分量；<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐀</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow></math>表示 A 有 m 行、n 列。矩阵元素 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub></mrow></math>表示第 i 行、第 j 列。数学公式下标通常从 1 开始，Python 索引从 0 开始。</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐱</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>x</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mi>x</mi><mi>d</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace></mspace><mi>𝐀</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mrow><mn>1</mn><mo>,</mo><mn>1</mn></mrow></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>a</mi><mrow><mn>1</mn><mo>,</mo><mi>n</mi></mrow></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd><mtd><mo>⋱</mo></mtd><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mi>a</mi><mrow><mi>m</mi><mo>,</mo><mn>1</mn></mrow></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>a</mi><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>𝐚</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>𝐚</mi><mi>n</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐱</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>x</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mi>x</mi><mi>d</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace></mspace><mi>𝐀</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>a</mi><mrow><mn>1</mn><mo>,</mo><mn>1</mn></mrow></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>a</mi><mrow><mn>1</mn><mo>,</mo><mi>n</mi></mrow></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd><mtd><mo>⋱</mo></mtd><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mi>a</mi><mrow><mi>m</mi><mo>,</mo><mn>1</mn></mrow></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>a</mi><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>𝐚</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>𝐚</mi><mi>n</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
 <p>右边把矩阵看作 n 个列向量，每列 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐚</mi><mi>j</mi></msub></mrow></math>都有 m 个分量。这种看法让我们可以解释“矩阵乘法在对数据做什么”，而不只逐格算数字。</p>
 
 <p><strong>教学补充：</strong><code>np.array([1,2,3])</code>的形状是<code>(3,)</code>，只有一个轴，所以对它使用 <code>.T</code>不会变成列向量。若需要区分行和列，必须显式保留两个轴。课堂的列向量约定是数学表示方式，不能直接推断数组在内存中的存储顺序。</p>
@@ -924,9 +924,9 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-inner">
 <h3 id="reuse-week1-57">Inner product（内积）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：内积同时支撑向量长度、矩阵乘法和课程对数据相似性的解释。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：内积同时支撑向量长度、矩阵乘法和课程对数据相似性的解释。</p>
 <p>给定两个同长度实向量，内积先把对应分量相乘，再把乘积相加，结果是一个数。它把“每个维度上的共同贡献”汇总起来：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐱</mi><mrow><mi>T</mi></mrow></msup><mi>𝐲</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐱</mi><mrow><mi>T</mi></mrow></msup><mi>𝐲</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>.</mo></mrow></math></div></div>
 <p>这里 T 表示转置；i 遍历 1 到 d。课件令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐱</mi><mo>=</mo><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><msup><mo stretchy="false">]</mo><mi>T</mi></msup></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐲</mi><mo>=</mo><mo stretchy="false">[</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false">]</mo><mi>T</mi></msup></mrow></math>，计算 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow></math>，对应 <code>np.inner(x,y)</code>。与逐元素乘积 <code>x*y=[2,2,3]</code>相比，内积多了一步求和。</p>
 <p>课堂用它描述向量相似性：对应分量若共同贡献较多，内积会更大。<strong>理解边界（教学补充）：</strong>内积也受向量长度影响，例如把 x 整体乘 10，内积随之乘 10，即使方向完全没变。因此不能把未经归一化的内积直接理解为“只反映方向、与尺度无关”的相似程度。</p>
 <p class="source">［Lecture1b，“Inner product”，In[62]；转录 13:00–13:25］</p>
@@ -934,21 +934,21 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-norm">
 <h3 id="reuse-week1-58">Euclidean norm and distance（欧氏范数与距离）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：范数给出向量长度，差向量的范数则让我们量化两个样本的距离。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：范数给出向量长度，差向量的范数则让我们量化两个样本的距离。</p>
 <p><strong>Euclidean norm（欧氏范数）</strong>把勾股定理从两个坐标推广到 d 个坐标。向量与自身做内积得到各分量的平方和，再开平方恢复长度：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mo stretchy="true" fence="true">‖</mo><mi>𝐱</mi><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn></msub><mo>=</mo><msqrt><mrow><msup><mi>𝐱</mi><mrow><mi>T</mi></mrow></msup><mi>𝐱</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mo stretchy="true" fence="true">‖</mo><mi>𝐱</mi><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn></msub><mo>=</mo><msqrt><mrow><msup><mi>𝐱</mi><mrow><mi>T</mi></mrow></msup><mi>𝐱</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><mo>.</mo></mrow></math></div></div>
 <p>对 x=[1,2,3]，先算 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>14</mn></mrow></math>，再取 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mn>14</mn></mrow></msqrt><mo>≈</mo><mn>3.741657</mn></mrow></math>，即 <code>np.linalg.norm(x)</code>。本讲的 norm 指向量默认的二范数，不能把所有可能的范数参数都视为同一个量。</p>
 <p>若要求两个位置之间的距离，先算从 y 指向 x 的位移 x−y，再测量它的长度：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mo stretchy="true" fence="true">‖</mo><mi>𝐱</mi><mo>−</mo><mi>𝐲</mi><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn></msub><mo>=</mo><msqrt><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mrow><mo stretchy="true" fence="true">‖</mo><mi>𝐱</mi><mo>−</mo><mi>𝐲</mi><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn></msub><mo>=</mo><msqrt><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>.</mo></mrow></math></div></div>
 <p>沿用 y=[2,1,1]，差向量是 [−1,1,2]，平方和是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>6</mn></mrow></math>，所以距离为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>6</mn></msqrt><mo>≈</mo><mn>2.449490</mn></mrow></math>，对应 <code>np.linalg.norm(x-y)</code>。先平方使正负差不会相互抵消，再求和汇总各维差异，最后开方恢复原来的长度尺度。</p>
 <p class="source">［Lecture1b，“Inner product”后 Length / Distance，In[63]–In[64]；转录 13:32–13:53］</p>
 </article>
 
 <article class="knowledge" id="np-outer">
 <h3 id="reuse-week1-59">Outer product（外积）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：外积保留所有分量之间的配对关系，是理解后续外积求和的基础。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：外积保留所有分量之间的配对关系，是理解后续外积求和的基础。</p>
 <p>内积只配对同位置并求和；外积把 x 的每个分量与 y 的每个分量相乘，分别存成矩阵。列向量 x 乘行向量 y 的转置，得到：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐱</mi><msup><mi>𝐲</mi><mrow><mi>T</mi></mrow></msup><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd><mtd><mo>⋱</mo></mtd><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>y</mi><mn>1</mn></msub><mi>𝐱</mi></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>y</mi><mi>d</mi></msub><mi>𝐱</mi></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐱</mi><msup><mi>𝐲</mi><mrow><mi>T</mi></mrow></msup><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>x</mi><mn>1</mn></msub><msub><mi>y</mi><mi>d</mi></msub></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd><mtd><mo>⋱</mo></mtd><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>x</mi><mi>d</mi></msub><msub><mi>y</mi><mi>d</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>y</mi><mn>1</mn></msub><mi>𝐱</mi></mtd><mtd><mo>⋯</mo></mtd><mtd><msub><mi>y</mi><mi>d</mi></msub><mi>𝐱</mi></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
 <p>最后一种写法揭示每一列的含义：第 j 列是把整个 x 乘以数值 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>j</mi></msub></mrow></math>。在课件例子中，y=[2,1,1]，所以三列分别是 2x、x、x：</p>
 
 <p>此处结果是 3×3 矩阵。转录 14:29–14:41 将结果口述为“vector”，并把函数转成“powder”；结合原课件可校正为矩阵和 <code>outer</code>。教学补充：一般情况下 x、y 可以长度不同，若分别有 p、q 个分量，外积形状就是 p×q。</p>
@@ -957,9 +957,9 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-matmul">
 <h3 id="reuse-week1-60">Matrix multiplication（矩阵乘法）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：课程中的线性模型和数据变换依赖正确的乘法维度及行列配对。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：课程中的线性模型和数据变换依赖正确的乘法维度及行列配对。</p>
 <p>矩阵乘法把左矩阵的一行与右矩阵的一列做内积，因此左边的列数必须等于右边的行数。设 A 有 m 行、d 列，B 有 d 行、n 列，输出 C 有 m 行、n 列：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>𝐂</mi><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>𝐀</mi><mrow><mi>m</mi><mo>×</mo><mi>d</mi></mrow></msub><msub><mi>𝐁</mi><mrow><mi>d</mi><mo>×</mo><mi>n</mi></mrow></msub><mo>,</mo><mspace></mspace><msub><mi>c</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>a</mi><mrow><mi>i</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>𝐂</mi><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>𝐀</mi><mrow><mi>m</mi><mo>×</mo><mi>d</mi></mrow></msub><msub><mi>𝐁</mi><mrow><mi>d</mi><mo>×</mo><mi>n</mi></mrow></msub><mo>,</mo><mspace></mspace><msub><mi>c</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>a</mi><mrow><mi>i</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>k</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>.</mo></mrow></math></div></div>
 <p>i 选择 A 的哪一行，j 选择 B 的哪一列，k 沿共有维度逐项配对。课件原式在求和号内误写 <code>a_{i,d}b_{d,j}</code>，这样被加项就不随 k 变化；上式已按乘法定义与课件数值例子更正为 k。</p>
 
 <p>逐格展开：左上角 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow></math>；右上角 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn></mrow></math>；左下角 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>；右下角 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0</mn><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn></mrow></math>。输入形状是 2×3 和 3×2，共有维度 3 被求和消去，留下 2×2。</p>
@@ -969,12 +969,12 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-matvec">
 <h3 id="reuse-week1-61">Matrix–vector interpretations（矩阵乘向量的两种解释）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：把乘法理解成数据组合或相似性计算，是从机械运算走向理解机器学习公式的关键。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：把乘法理解成数据组合或相似性计算，是从机械运算走向理解机器学习公式的关键。</p>
 <p><strong>Linear combination（线性组合）</strong>表示给若干向量乘上系数后相加。当 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐀</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐱</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>d</mi></mrow></msup></mrow></math>时：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐀</mi><mi>𝐱</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>x</mi><mi>i</mi></msub><msub><mi>𝐚</mi><mi>i</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐀</mi><mi>𝐱</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>x</mi><mi>i</mi></msub><msub><mi>𝐚</mi><mi>i</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
 <p>为什么等于列的组合？观察输出任一行，第 i 列的数乘上系数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math>；把所有行合起来，就相当于把<strong>整列</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐚</mi><mi>i</mi></msub></mrow></math>乘上 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math>，最后把这些缩放后的列相加。课件 A=[[1,2],[3,5]]、x=[−1,1] 中，两列分别是 [1,3]、[2,5]，结果为 −[1,3]+[2,5]=[1,2]，对应 <code>A@x</code>。</p>
 <p>若改为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>𝐀</mi><mrow><mi>T</mi></mrow></msup><mi>𝐱</mi></mrow></math>，并令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐀</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>d</mi><mo>×</mo><mi>m</mi></mrow></msup></mrow></math>，A 的每列都有 d 个分量，转置后每列变成一行，因此每个输出是某列与 x 的内积：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐀</mi><mrow><mi>T</mi></mrow></msup><mi>𝐱</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msubsup><mi>𝐚</mi><mn>1</mn><mrow><mi>T</mi></mrow></msubsup><mi>𝐱</mi></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msubsup><mi>𝐚</mi><mi>m</mi><mrow><mi>T</mi></mrow></msubsup><mi>𝐱</mi></mtd></mtr></mtable><mo>]</mo><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐀</mi><mrow><mi>T</mi></mrow></msup><mi>𝐱</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msubsup><mi>𝐚</mi><mn>1</mn><mrow><mi>T</mi></mrow></msubsup><mi>𝐱</mi></mtd></mtr><mtr><mtd><mo>⋮</mo></mtd></mtr><mtr><mtd><msubsup><mi>𝐚</mi><mi>m</mi><mrow><mi>T</mi></mrow></msubsup><mi>𝐱</mi></mtd></mtr></mtable><mo>]</mo><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
 <p>沿用课件的 2×2 A 与 x，第一列的内积为 1(−1)+3(1)=2，第二列为 2(−1)+5(1)=3，所以 <code>A.T@x</code>得到 [2,3]。课堂把前者解释为“按系数组合数据列”，把后者解释为“把 x 与各数据列逐一比较”。这两幅图景背后的运算规则相同，但被配对的数据不同。</p>
 <p class="note">尺寸澄清：上面两式对一般矩阵 A 的尺寸要求分别是 m×d 和 d×m。课件恰用 2×2 例子，因此两者都能运算；不能因这个例子以为任意 A、x 都能同时计算两种表达式。</p>
 <p class="source">［Lecture1b，“Matrix-Vector multiplication”，In[67]–In[68]；转录 16:11–19:43］</p>
@@ -982,15 +982,15 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-matmat">
 <h3 id="reuse-week1-62">Matrix products as column operations（用列运算理解矩阵乘积）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：同一矩阵乘法可对应批量线性组合、内积表或外积求和，理解这些形式有助于读懂后续公式。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：同一矩阵乘法可对应批量线性组合、内积表或外积求和，理解这些形式有助于读懂后续公式。</p>
 <p>第一种形式是把刚才的矩阵乘向量一次做很多遍。将 B 分成 n 列，则：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐀</mi><mi>𝐁</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mi>𝐀</mi><msub><mi>𝐛</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><mi>𝐀</mi><msub><mi>𝐛</mi><mi>n</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐀</mi><mi>𝐁</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mi>𝐀</mi><msub><mi>𝐛</mi><mn>1</mn></msub></mtd><mtd><mo>⋯</mo></mtd><mtd><mi>𝐀</mi><msub><mi>𝐛</mi><mi>n</mi></msub></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
 <p>课件 A=[[1,2],[2,1]]、B=[[−1,1],[0,1]] 中，B 的两列是 [−1,0] 和 [1,1]。第一列输出为 −1 倍 A 的第一列，即 [−1,−2]；第二列输出为 A 两列相加，即 [3,3]。所以 <code>A@B</code>得到 <code>[[-1,3],[-2,3]]</code>。</p>
 <p>第二种形式是<strong>Pairwise inner-product matrix（两两内积矩阵）</strong>。若 A、B 的每列都表示相同维数的数据，即 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐀</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>d</mi><mo>×</mo><mi>m</mi></mrow></msup></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐁</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>d</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow></math>，则：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐀</mi><mrow><mi>T</mi></mrow></msup><mi>𝐁</mi><mo>=</mo><msub><mrow><mo stretchy="true" fence="true">[</mo><msubsup><mi>𝐚</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐛</mi><mi>j</mi></msub><mo stretchy="true" fence="true">]</mo></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐀</mi><mrow><mi>T</mi></mrow></msup><mi>𝐁</mi><mo>=</mo><msub><mrow><mo stretchy="true" fence="true">[</mo><msubsup><mi>𝐚</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐛</mi><mi>j</mi></msub><mo stretchy="true" fence="true">]</mo></mrow><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>m</mi><mo>×</mo><mi>n</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
 <p>输出第 i 行、第 j 列是 A 的第 i 列与 B 的第 j 列的内积，整张表汇集两组列向量之间的比较。课件 <code>A.T@B</code>仍得到 <code>[[-1,3],[-2,3]]</code>，因为所选 A 是对称矩阵、恰好 A.T=A；这不是一般恒等式。</p>
 <p>第三种形式是<strong>Sum of outer products（外积求和）</strong>。若 A、B 的列数同为 n，分别有 p、q 行，那么：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐀</mi><msup><mi>𝐁</mi><mrow><mi>T</mi></mrow></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>𝐚</mi><mi>i</mi></msub><msubsup><mi>𝐛</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>p</mi><mo>×</mo><mi>q</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐀</mi><msup><mi>𝐁</mi><mrow><mi>T</mi></mrow></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msub><mi>𝐚</mi><mi>i</mi></msub><msubsup><mi>𝐛</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>p</mi><mo>×</mo><mi>q</mi></mrow></msup><mo>.</mo></mrow></math></div></div>
 <p>它把同编号的两列取外积，得到 n 个形状相同的矩阵，然后逐元素相加。上面的课件数据中，第一个外积是 <code>[[-1,0],[-2,0]]</code>，第二个是 <code>[[2,2],[1,1]]</code>，相加得到 <code>[[1,2],[-1,1]]</code>，即 <code>A@B.T</code>。</p>
 <p>课堂在 21:17–21:22 提到，这种外积求和可用于理解 <strong>Covariance matrix（协方差矩阵）</strong>的计算结构。<strong>必要补充：</strong>协方差通常还需先减去各变量的均值，并按所采用的定义做归一化；不能把任意 <code>A@B.T</code>直接称为协方差矩阵。本讲未展开其估计公式。</p>
 <p class="source">［Lecture1b，“Matrix-matrix multiplication”，In[69]–In[71]；转录 19:47–21:29］</p>
@@ -998,7 +998,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-memory">
 <h3 id="reuse-week1-63">Copies, views and rebinding（副本、视图与重新绑定）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：分不清对象与数据共享会悄悄修改原始训练数据，使“重置实验”实际上没有恢复原值。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：分不清对象与数据共享会悄悄修改原始训练数据，使“重置实验”实际上没有恢复原值。</p>
 <p>把 NumPy 数组想成两部分：一部分是实际数值；另一部分描述形状、类型以及如何访问这些数值。两个变量可以指向同一个数组对象，也可以指向不同对象却共享数值，还可以完全独立。三种情况必须分别判断。</p>
 <div class="table-wrap"><table><thead><tr><th>代码</th><th>对象关系</th><th>数值是否共享</th></tr></thead><tbody>
 <tr><td><code>b=a</code></td><td><code>b is a</code>为 True；同一个对象的两个名字</td><td>是</td></tr>
@@ -1017,7 +1017,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-plot">
 <h3 id="reuse-week1-64">Matplotlib plotting（Matplotlib 绘图）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：图形将数值关系变成可检查的证据，轴标签、样式和采样点决定读者如何理解它。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：图形将数值关系变成可检查的证据，轴标签、样式和采样点决定读者如何理解它。</p>
 <p><strong>Matplotlib（绘图库）</strong>可以把 NumPy 数组画成曲线。课件通过 Jupyter 的 <code>%matplotlib inline</code>把图放进笔记本输出，设置 <code>retina</code>提高显示清晰度，再使用 <code>matplotlib.pyplot</code>。其中带百分号的命令是笔记本指令，不能原样放入普通 Python 脚本；绘图主体可以通用。</p>
 
 <p>代码先在 0 到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>π</mi></mrow></math>之间生成包含端点的 16 个 x 值，然后逐元素计算正弦。<code>plot</code>把每对 <code>(x[i],y[i])</code>画出来；后面的命令依次添加网格、纵轴标签、横轴标签和标题，最后显示。图是一部分一部分组装出来的，不需要在一次函数调用中描述全部内容。</p>
@@ -1034,7 +1034,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="np-tutorial">
 <h3 id="reuse-week1-65">Tutorial practice and further reading（教程练习与延伸阅读）</h3>
-<p class="rating">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这些入口用于熟悉工具和补查接口，属于本讲正文之外的继续学习路径。</p>
+<p class="importance">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这些入口用于熟悉工具和补查接口，属于本讲正文之外的继续学习路径。</p>
 <p>课件末尾提供 Python、NumPy、scikit-learn、Matplotlib、pandas 的教程入口，以及 <em>Machine Learning in Action</em>的 Appendix A、Chapter 1。它们用于需要时深入阅读，并不表示这些外部教程的全部知识已在 Week1 讲授。书籍内容未随本次文件提供，本笔记没有代为补写。</p>
 <p>为保留来源，以下沿用课件所列地址：<a href="https://docs.python.org/3/tutorial/">Python tutorial</a>、<a href="https://docs.scipy.org/doc/numpy-dev/user/quickstart.html">NumPy quickstart（课件旧地址）</a>、<a href="http://scikit-learn.org/stable/tutorial/">scikit-learn tutorial</a>、<a href="http://matplotlib.org/users/pyplot_tutorial.html">Pyplot tutorial</a>、<a href="https://pandas.pydata.org/pandas-docs/stable/tutorials.html">pandas tutorials</a>。这些属于阅读入口，不依赖其联网加载来呈现本笔记正文。</p>
 <p>课堂结尾说明 Tutorial 1 的目的，是熟悉 Google Colab、Python 和 NumPy，并做简单编程与矩阵计算，可以在实验室或在家完成。转录中的 09:00 是当次课堂安排，不作为现在的日程提醒。34:49 最后一条关于 PPT 的学生问题被截断，没有可确认的完整问题或答复。</p>
@@ -1050,7 +1050,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-state">
 <h3 id="reuse-week1-67">Notebook state and kernel（笔记本状态与内核）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：本次练习有多个相互依赖的单元，执行顺序和重复运行会改变结果。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：本次练习有多个相互依赖的单元，执行顺序和重复运行会改变结果。</p>
 <p><strong>Notebook（交互式笔记本）</strong>把文字与程序分在不同单元中：Markdown 单元存放说明并渲染成文字，Code 单元交给 <strong>Kernel（内核）</strong>执行 Python。页面保存了代码和可见输出，而内核保存当前运行中的变量、函数等状态。这两层不能混为一谈。</p>
 <p>教程先运行 <code>print("Hello World!")</code>，输出会出现在该代码单元下。随后运行 <code>x=0; print(x)</code>，内核记住 x 的当前值为 0。再反复运行下面的另一个单元：</p>
 
@@ -1066,7 +1066,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="tut-factors">
 <h3 id="reuse-week1-68">Factor counting（因子计数）：把文字条件翻译成循环</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：通过一个完整程序练习半开区间、取余、嵌套循环、累加与列表对齐。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：通过一个完整程序练习半开区间、取余、嵌套循环、累加与列表对齐。</p>
 <p>题目要求：对从 2 到 100 的每个整数 n，计算它的因子个数，<strong>排除 1 和 n 本身</strong>。<strong>Factor / divisor（因子／约数）</strong>是能把 n 整除的正整数 d；用代码判断就是 <code>n % d == 0</code>。例如 4 的正因子是 1、2、4，按本题定义只计 2，所以结果为 1；2 的结果为 0。</p>
 <p>原题先给出 <code>xs=range(2,101)</code> 和空列表 <code>fs=[]</code>。xs 包含 99 个整数：包含 2 和 100，但不包含 101。fs 要保存的是每个数的<strong>因子数量</strong>，不是所有因子本身。每完成一个 n，向 fs 加入一个数，因此始终保持 xs 与 fs 按位置一一对应。</p>
 
@@ -1077,7 +1077,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="tut-factor-plot">
 <h3 id="reuse-week1-69">Factor-count plot（因子数量图）：保留每个整数的身份</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：把两列对应数据画出来，并学会先检查坐标含义与输入长度。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：把两列对应数据画出来，并学会先检查坐标含义与输入长度。</p>
 <p>本题第一张图横轴是整数 n，纵轴是 n 对应的因子数量。每个点表示一个整数的结果，因此必须把 xs 和 fs 按相同顺序传给绘图函数，不能先把 fs 排序。先问每个数组的元素表示什么，比只看图的外观更重要。</p>
 
 <p><code>'o'</code>只画圆点；不同整数并不构成连续测量曲线，所以点图足以完成题意。绘图设置中的 <code>svg</code>是矢量图输出格式，便于放大；它不同于讲义 1b 的 retina 设置，但都只改变呈现方式，不会改变因子计数。普通 .py 脚本不使用带百分号的 Notebook 指令。</p>
@@ -1087,7 +1087,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="tut-histogram">
 <h3 id="reuse-week1-70">Histogram and bin edges（直方图与分箱边界）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：直方图统计结果值出现的频数，坐标含义与上一张点图完全不同。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：直方图统计结果值出现的频数，坐标含义与上一张点图完全不同。</p>
 <p><strong>Histogram（直方图）</strong>把数值放进一组区间，画出每个区间中有多少个观测。本题投入的是 fs 中 99 个因子计数，所以横轴变为“因子数量”，纵轴是“具有这个数量的整数有几个”。横轴上的 2 不再表示整数 n=2，而表示某个整数有两个非平凡因子。</p>
 <p><strong>Bin edges（分箱边界）</strong>决定值落在哪一栏。原代码 <code>[i-0.5 for i in range(0,12)]</code>产生 12 个边界：−0.5、0.5、1.5、…、10.5，形成 11 个区间，分别以整数 0–10 为中心。例如 [1.5,2.5) 只收集因子数为 2 的样本。边界放在半整数处，可以让整数值落在每根柱子的中央，而不是落在柱子接缝处。</p>
 
@@ -1100,7 +1100,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="tut-data">
 <h3 id="reuse-week1-71">Pickle loading and sample layout（Pickle 读取与样本排布）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：读取真实文件后必须确认轴的含义，才能把两个坐标正确配成一个样本。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：读取真实文件后必须确认轴的含义，才能把两个坐标正确配成一个样本。</p>
 <p>教程这次附带了真实文件 <code>data1.pickle</code>，其中保存一个 NumPy 数组。此前 Python 章节讲的是如何读写对象；这里把 <a href="#py-pickle">Pickle</a> 和 <a href="#np-index">二维数组索引</a>结合起来。下面假定当前工作目录是 <code>Week1/tut1</code>，即 Notebook 与数据文件所在的目录：</p>
 
 <p><code>'rb'</code>表示二进制读取；文件应来自可信来源，Pickle 不是处理任意陌生文件的安全文本格式。如果出现找不到文件，应检查工作目录与路径；从 Week1 目录运行时路径应是 <code>tut1/data1.pickle</code>。这份数据和前面 pandas 示例缺失的 <code>mycsv.csv</code>是两个不同文件，不能混用。</p>
@@ -1114,10 +1114,10 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-gs-foundations">
 <h3 id="reuse-week1-72">Linear combinations, span and independence（线性组合、张成与线性无关）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：只有先理解“保留同一子空间”，才能判断正交化是否保留了原向量能够表达的信息。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：只有先理解“保留同一子空间”，才能判断正交化是否保留了原向量能够表达的信息。</p>
 <p class="supplement">前置补充：Tutorial 在 C033 直接要求把一组向量变成“张成相同子空间的正交归一向量”。本块补足这句话需要的线性代数概念，后面再实现算法。</p>
 <p><strong>Linear combination（线性组合）</strong>是把向量分别乘以系数再相加。例如 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><msub><mi>𝐯</mi><mn>1</mn></msub><mo>−</mo><msub><mi>𝐯</mi><mn>2</mn></msub></mrow></math>是一种组合。允许系数取任意实数时，所有可能结果的集合叫 <strong>Span（张成空间）</strong>：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>span</mo><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝐯</mi><mi>K</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mrow><mo stretchy="true" fence="true">{</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><msub><mi>c</mi><mi>k</mi></msub><msub><mi>𝐯</mi><mi>k</mi></msub><mspace></mspace><mi>:</mi><mspace></mspace><msub><mi>c</mi><mi>k</mi></msub><mo>∈</mo><mi>ℝ</mi><mo stretchy="true" fence="true">}</mo></mrow><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>span</mo><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝐯</mi><mi>K</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mrow><mo stretchy="true" fence="true">{</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><msub><mi>c</mi><mi>k</mi></msub><msub><mi>𝐯</mi><mi>k</mi></msub><mspace></mspace><mi>:</mi><mspace></mspace><msub><mi>c</mi><mi>k</mi></msub><mo>∈</mo><mi>ℝ</mi><mo stretchy="true" fence="true">}</mo></mrow><mo>.</mo></mrow></math></div></div>
 <p>它是一个 <strong>Subspace（线性子空间）</strong>：包含零向量；其中向量相加、或乘以任意实数，仍然留在集合内。可以把它理解为“利用这些方向能到达哪里”。在二维平面中，(1,0) 与 (0,1) 能组合出任意 (a,b)，张成整个平面；(1,1) 与 (2,2) 只沿同一条直线，怎么组合都满足两个坐标相等。</p>
 <p><strong>Linear independence（线性无关）</strong>表示没有冗余方向：如果 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi></mrow></msubsup><msub><mi>c</mi><mi>k</mi></msub><msub><mi>𝐯</mi><mi>k</mi></msub><mo>=</mo><mrow><mn mathvariant="bold">0</mn></mrow></mrow></math>，就只能是所有系数都为 0。若某个向量可由其他向量组合出来，则线性相关。前面 (2,2)=2(1,1)，所以这两个向量相关。零向量也不能为一组向量增加新方向。</p>
 <p>本题输入 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐕</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>d</mi><mo>×</mo><mi>K</mi></mrow></msup></mrow></math>的<strong>每一列</strong>是一条 d 维向量，输出 E 也应有 K 列。要得到 K 条非零且相互正交的方向，原来的 K 列必须线性无关，因而还要求 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>≤</mo><mi>d</mi></mrow></math>。这个不等式只是必要条件：二维中的两个平行向量仍然相关。目标不是让 E 的数值与 V 相同，而是让它们能够表达同一组线性组合结果。</p>
@@ -1126,10 +1126,10 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-gs-orthonormal">
 <h3 id="reuse-week1-73">Orthogonality and orthonormality（正交与正交归一）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：正交化与归一化完成两个不同目标，这一区别直接决定算法的两步结构。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：正交化与归一化完成两个不同目标，这一区别直接决定算法的两步结构。</p>
 <p>对非零实向量而言，<strong>Orthogonality（正交）</strong>指方向互相垂直，对应内积为 0。先前讲过内积是对应分量相乘再求和，例如 (1,1) 与 (1,−1) 的内积为 1−1=0，因此正交，但它们的长度都是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。</p>
 <p><strong>Normalization（归一化）</strong>把非零向量除以自身的长度，只改变大小，不改变方向。因此 (1,1) 归一化为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><mn>1</mn><mo>/</mo><msqrt><mn>2</mn></msqrt><mo stretchy="false">)</mo></mrow></math>。本题的 <strong>Orthonormality（正交归一性）</strong>同时要求“不同列垂直”和“每列长度为 1”：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>𝐞</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐞</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" fence="true">{</mo><mtable><mtr><mtd columnalign="left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left"><mi>i</mi><mo>=</mo><mi>j</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left"><mi>i</mi><mo>≠</mo><mi>j</mi><mo>.</mo></mtd></mtr></mtable></mrow><mspace></mspace><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐄</mi><mo>=</mo><msub><mi>𝐈</mi><mi>K</mi></msub><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>𝐞</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐞</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" fence="true">{</mo><mtable><mtr><mtd columnalign="left"><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left"><mi>i</mi><mo>=</mo><mi>j</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left"><mi>i</mi><mo>≠</mo><mi>j</mi><mo>.</mo></mtd></mtr></mtable></mrow><mspace></mspace><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐄</mi><mo>=</mo><msub><mi>𝐈</mi><mi>K</mi></msub><mo>.</mo></mrow></math></div></div>
 <p>右侧 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐈</mi><mi>K</mi></msub></mrow></math>是 K×K 的 <strong>Identity matrix（单位矩阵）</strong>，主对角线为 1，其他位置为 0。为什么这个矩阵条件能一起检查所有列？因为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐄</mi></mrow></math>的第 (i,j) 个元素正是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>𝐞</mi><mi>i</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐞</mi><mi>j</mi></msub></mrow></math>：对角线检查长度平方，非对角线检查列之间的内积。</p>
 <p>不能直接对 V 的每列除以长度就宣布完成：归一化不会把原本倾斜的两个方向变成垂直方向。必须先去掉方向之间的重复成分，再统一长度。零向量虽与任何向量内积都为 0，却没有可归一化的方向，因此不能成为本题输出的一列。</p>
 <p class="source">［Tutorial1.ipynb，C033–C034、C042；例子及两步区别为教学展开。］</p>
@@ -1137,9 +1137,9 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-projection">
 <h3 id="reuse-week1-74">Orthogonal projection（正交投影）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：投影量化当前向量已经包含多少旧方向，减去它才能得到新的正交方向。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：投影量化当前向量已经包含多少旧方向，减去它才能得到新的正交方向。</p>
 <p>要把向量 v 分成“沿 u 的部分”和“垂直 u 的部分”，沿 u 的部分必然可以写成 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mi>𝐮</mi></mrow></math>。我们要选择系数 c，让剩下的 <strong>Residual（残差）</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐫</mi><mo>=</mo><mi>𝐯</mi><mo>−</mo><mi>c</mi><mi>𝐮</mi></mrow></math>与 u 正交。下面从这一要求推导课件公式：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mo stretchy="false">(</mo><mi>𝐯</mi><mo>−</mo><mi>c</mi><mi>𝐮</mi><mo stretchy="false">)</mo></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐯</mi><mo>−</mo><mi>c</mi><mspace></mspace><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><mi>c</mi></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mfrac><mrow><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐯</mi></mrow><mrow><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mrow></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>P</mi><mrow><mi>𝐮</mi></mrow></msub><mo stretchy="false">(</mo><mi>𝐯</mi><mo stretchy="false">)</mo></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mfrac><mrow><msup><mi>𝐯</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mrow><mrow><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mrow></mfrac><mi>𝐮</mi><mo>.</mo></mtd></mtr></mtable></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mo stretchy="false">(</mo><mi>𝐯</mi><mo>−</mo><mi>c</mi><mi>𝐮</mi><mo stretchy="false">)</mo></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐯</mi><mo>−</mo><mi>c</mi><mspace></mspace><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><mi>c</mi></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mfrac><mrow><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐯</mi></mrow><mrow><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mrow></mfrac><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>P</mi><mrow><mi>𝐮</mi></mrow></msub><mo stretchy="false">(</mo><mi>𝐯</mi><mo stretchy="false">)</mo></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mfrac><mrow><msup><mi>𝐯</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mrow><mrow><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mrow></mfrac><mi>𝐮</mi><mo>.</mo></mtd></mtr></mtable></mrow></math></div></div>
 <p>实向量的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>𝐮</mi><mrow><mi>T</mi></mrow></msup><mi>𝐯</mi></mrow></math>和<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>𝐯</mi><mrow><mi>T</mi></mrow></msup><mi>𝐮</mi></mrow></math>是同一个数。分母是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mrow><mo stretchy="true" fence="true">‖</mo><mi>𝐮</mi><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow></math>，所以必须 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐮</mi><mo>≠</mo><mrow><mn mathvariant="bold">0</mn></mrow></mrow></math>。若 u 已经是单位向量，分母才可省略；对任意未归一化的 u 直接省掉分母，会把要扣除的分量算错。</p>
 <p><strong>教学示例：</strong>令 u=(2,0)、v=(3,2)。先算内积 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>0</mn><mo>=</mo><mn>6</mn></mrow></math>，再算分母 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow></math>，系数为 6/4=1.5。投影等于 1.5(2,0)=(3,0)，残差为 (3,2)−(3,0)=(0,2)，与 u 的内积确实为 0。</p>
 <p class="source">课件或实验配图保留在原本地教材；公开版不镜像，公式与讲解仍可读。</p>
@@ -1149,12 +1149,12 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-gs-algorithm">
 <h3 id="reuse-week1-75">Classical Gram–Schmidt process（古典格拉姆–施密特过程）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：这是 Tutorial 要实现的主算法，必须理解它为什么既得到正交方向，又保留原来的张成空间。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：这是 Tutorial 要实现的主算法，必须理解它为什么既得到正交方向，又保留原来的张成空间。</p>
 <p>假定 V 的列线性无关。第一列没有旧方向需要扣除，直接保留。第二列扣掉沿第一条方向的部分；第三列扣掉沿前两条方向的部分；依此类推。课件先构造正交向量 u，再把它们各自归一化：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mn>1</mn></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mn>1</mn></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mn>2</mn></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mn>2</mn></msub><mo>−</mo><msub><mi>P</mi><mrow><msub><mi>𝐮</mi><mn>1</mn></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mn>3</mn></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo>−</mo><msub><mi>P</mi><mrow><msub><mi>𝐮</mi><mn>1</mn></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>P</mi><mrow><msub><mi>𝐮</mi><mn>2</mn></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mi>k</mi></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mi>k</mi></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><mrow><msubsup><mi>𝐯</mi><mi>k</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow><mrow><msubsup><mi>𝐮</mi><mi>j</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow></mfrac><msub><mi>𝐮</mi><mi>j</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐞</mi><mi>k</mi></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mfrac><mrow><msub><mi>𝐮</mi><mi>k</mi></msub></mrow><mrow><msub><mrow><mo stretchy="true" fence="true">‖</mo><msub><mi>𝐮</mi><mi>k</mi></msub><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn></msub></mrow></mfrac><mo>.</mo></mtd></mtr></mtable></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtable><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mn>1</mn></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mn>1</mn></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mn>2</mn></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mn>2</mn></msub><mo>−</mo><msub><mi>P</mi><mrow><msub><mi>𝐮</mi><mn>1</mn></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mn>3</mn></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo>−</mo><msub><mi>P</mi><mrow><msub><mi>𝐮</mi><mn>1</mn></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>P</mi><mrow><msub><mi>𝐮</mi><mn>2</mn></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐮</mi><mi>k</mi></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><msub><mi>𝐯</mi><mi>k</mi></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><mrow><msubsup><mi>𝐯</mi><mi>k</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow><mrow><msubsup><mi>𝐮</mi><mi>j</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow></mfrac><msub><mi>𝐮</mi><mi>j</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right"><msub><mi>𝐞</mi><mi>k</mi></msub></mtd><mtd columnalign="left"><mstyle displaystyle="true" scriptlevel="0"></mstyle><mo>=</mo><mfrac><mrow><msub><mi>𝐮</mi><mi>k</mi></msub></mrow><mrow><msub><mrow><mo stretchy="true" fence="true">‖</mo><msub><mi>𝐮</mi><mi>k</mi></msub><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn></msub></mrow></mfrac><mo>.</mo></mtd></mtr></mtable></mrow></math></div></div>
 <p>k 是当前处理的列，j 枚举已经得到的旧方向；所有投影都用<strong>原来的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐯</mi><mi>k</mi></msub></mrow></math></strong>计算。计算第四列时，求和就包含 j=1、2、3，正好对应原资料列出的第四步。每一步完成后再继续下一列，不能用尚未算出的 u。</p>
 <p><strong>为什么正交（推导补充）？</strong>假设此前的 u 已经两两正交，对任意旧方向 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow></msub></mrow></math>，新残差与它的内积为：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐯</mi><mi>k</mi></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><mrow><msubsup><mi>𝐯</mi><mi>k</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow><mrow><msubsup><mi>𝐮</mi><mi>j</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow></mfrac><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐯</mi><mi>k</mi></msub><mo>−</mo><msubsup><mi>𝐯</mi><mi>k</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐯</mi><mi>k</mi></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><mrow><msubsup><mi>𝐯</mi><mi>k</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow><mrow><msubsup><mi>𝐮</mi><mi>j</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub></mrow></mfrac><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mi>j</mi></msub><mo>=</mo><msubsup><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐯</mi><mi>k</mi></msub><mo>−</mo><msubsup><mi>𝐯</mi><mi>k</mi><mrow><mi>T</mi></mrow></msubsup><msub><mi>𝐮</mi><mrow><mi>ℓ</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>.</mo></mrow></math></div></div>
 <p>中间的求和为什么只剩一项？当 j≠ℓ 时，旧向量相互正交，内积为 0；当 j=ℓ 时，内积恰好等于分母，约掉后抵消第一项。从第一列开始重复这个论证，就保证所有新列都与之前的列垂直。</p>
 <p><strong>为什么保留原空间（推导补充）？</strong>每个新 u 都由当前 v 和旧 u 相减得到，所以不会凭空增加原向量无法表达的方向。反过来，把公式移项，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐯</mi><mi>k</mi></msub><mo>=</mo><msub><mi>𝐮</mi><mi>k</mi></msub><mo>+</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow></msub><msub><mi>P</mi><mrow><msub><mi>𝐮</mi><mi>j</mi></msub></mrow></msub><mo stretchy="false">(</mo><msub><mi>𝐯</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></math>，原 v 也能用新 u 和旧 u 表达。因此每一步的两组向量互相可表达，张成空间相同。最后除以非零长度只是缩放，不改变能到达的空间。</p>
 <p>线性无关保证每个残差非零：如果某步残差等于零，当前 v 就完全等于此前方向的组合，说明它没有提供新方向，原来的列已经相关。算法不能再除以零完成归一化。</p>
@@ -1163,7 +1163,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-gs-example">
 <h3 id="reuse-week1-76">Worked Gram–Schmidt example（完整正交化例子）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：手算一个完整的小例子可以区分投影系数、残差和单位向量，便于检查代码每一步。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：手算一个完整的小例子可以区分投影系数、残差和单位向量，便于检查代码每一步。</p>
 <p class="supplement">教学示例：取二维向量 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐯</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐯</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>。它们不平行，因此能作为二维空间中的两个独立方向；目标是换成两条互相垂直的单位方向。</p>
 <ol>
 <li>保留 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐮</mi><mn>1</mn></msub><mo>=</mo><msub><mi>𝐯</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>，其长度为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math>。</li>
@@ -1177,7 +1177,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-gs-code">
 <h3 id="reuse-week1-77">Column-wise implementation（按列实现正交化）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：本实现把投影公式、列索引、浮点类型和副本规则连成一条可执行计算链。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：本实现把投影公式、列索引、浮点类型和副本规则连成一条可执行计算链。</p>
 <p>原题 C037 留空，下面是<strong>教学实现</strong>，函数名采用 C039 要求的 <code>myGS</code>。它处理普通尺度的有限实数矩阵，返回与输入相同形状的 E。若列相关，或残差相对原列太小，则明确报错，避免把无意义的残差强行放大成单位向量。</p>
 
 <p><code>V[:,k]</code>取第 k 列；Python 的 k 从 0 开始，与数学式的第 1 列相差 1。内层 <code>range(k)</code>只访问已经算好的列。<code>vk @ uj</code>在一维数组之间返回内积；这里始终使用原列 vk，对应上面的古典算法。</p>
@@ -1188,26 +1188,26 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-gs-matrix">
 <h3 id="reuse-week1-78">Provided matrix and verified result（原题矩阵与核验结果）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：原题的转置决定到底处理哪些向量，保留输入尺寸和中间值能定位方向或索引错误。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：原题的转置决定到底处理哪些向量，保留输入尺寸和中间值能定位方向或索引错误。</p>
 <p>C040 先写三行、每行四个数，再调用转置。转置后的 V 是<strong>4×3</strong>，表示三条四维列向量，而非四条三维列向量：</p>
 
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐕</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐕</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
 <p>第一列 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐮</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>，长度平方为 18。第二列与它的内积为 −7，所以投影系数为 −7/18；减去负数倍，相当于加回 7/18 倍第一列：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>𝐮</mi><mn>2</mn></msub><mo>=</mo><msub><mi>𝐯</mi><mn>2</mn></msub><mo>+</mo><mfrac><mn>7</mn><mrow><mn>18</mn></mrow></mfrac><msub><mi>𝐮</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>18</mn></mrow></mfrac><mo>[</mo><mtable><mtr><mtd><mo>−</mo><mn>11</mn></mtd></mtr><mtr><mtd><mn>36</mn></mtd></mtr><mtr><mtd><mn>29</mn></mtd></mtr><mtr><mtd><mn>10</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div><p>其长度平方为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mrow><mo stretchy="true" fence="true">‖</mo><msub><mi>𝐮</mi><mn>2</mn></msub><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mn>131</mn></mrow><mrow><mn>18</mn></mrow></mfrac></mrow></math>。</p>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>𝐮</mi><mn>2</mn></msub><mo>=</mo><msub><mi>𝐯</mi><mn>2</mn></msub><mo>+</mo><mfrac><mn>7</mn><mrow><mn>18</mn></mrow></mfrac><msub><mi>𝐮</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>18</mn></mrow></mfrac><mo>[</mo><mtable><mtr><mtd><mo>−</mo><mn>11</mn></mtd></mtr><mtr><mtd><mn>36</mn></mtd></mtr><mtr><mtd><mn>29</mn></mtd></mtr><mtr><mtd><mn>10</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div><p>其长度平方为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mrow><mo stretchy="true" fence="true">‖</mo><msub><mi>𝐮</mi><mn>2</mn></msub><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mn>131</mn></mrow><mrow><mn>18</mn></mrow></mfrac></mrow></math>。</p>
 <p>第三列沿第一、第二条正交方向的投影系数分别为 −11/18、85/131。因此：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>𝐮</mi><mn>3</mn></msub><mo>=</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo>+</mo><mfrac><mrow><mn>11</mn></mrow><mrow><mn>18</mn></mrow></mfrac><msub><mi>𝐮</mi><mn>1</mn></msub><mo>−</mo><mfrac><mrow><mn>85</mn></mrow><mrow><mn>131</mn></mrow></mfrac><msub><mi>𝐮</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>131</mn></mrow></mfrac><mo>[</mo><mtable><mtr><mtd><mn>394</mn></mtd></mtr><mtr><mtd><mn>223</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>86</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>120</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div><p>其长度平方为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mrow><mo stretchy="true" fence="true">‖</mo><msub><mi>𝐮</mi><mn>3</mn></msub><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mn>1731</mn></mrow><mrow><mn>131</mn></mrow></mfrac></mrow></math>。</p>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>𝐮</mi><mn>3</mn></msub><mo>=</mo><msub><mi>𝐯</mi><mn>3</mn></msub><mo>+</mo><mfrac><mrow><mn>11</mn></mrow><mrow><mn>18</mn></mrow></mfrac><msub><mi>𝐮</mi><mn>1</mn></msub><mo>−</mo><mfrac><mrow><mn>85</mn></mrow><mrow><mn>131</mn></mrow></mfrac><msub><mi>𝐮</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>131</mn></mrow></mfrac><mo>[</mo><mtable><mtr><mtd><mn>394</mn></mtd></mtr><mtr><mtd><mn>223</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>86</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>120</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div><p>其长度平方为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mrow><mo stretchy="true" fence="true">‖</mo><msub><mi>𝐮</mi><mn>3</mn></msub><mo stretchy="true" fence="true">‖</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mn>1731</mn></mrow><mrow><mn>131</mn></mrow></mfrac></mrow></math>。</p>
 <p>三个残差都非零，可以分别除以各自长度。执行上面的函数，输出保留六位小数约为：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐄</mi><mo>≈</mo><mo>[</mo><mtable><mtr><mtd><mn>0.235702</mn></mtd><mtd><mo>−</mo><mn>0.226527</mn></mtd><mtd><mn>0.827393</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0.741362</mn></mtd><mtd><mn>0.468296</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>0.235702</mn></mtd><mtd><mn>0.597209</mn></mtd><mtd><mo>−</mo><mn>0.180599</mn></mtd></mtr><mtr><mtd><mn>0.942809</mn></mtd><mtd><mn>0.205934</mn></mtd><mtd><mo>−</mo><mn>0.251998</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>𝐄</mi><mo>≈</mo><mo>[</mo><mtable><mtr><mtd><mn>0.235702</mn></mtd><mtd><mo>−</mo><mn>0.226527</mn></mtd><mtd><mn>0.827393</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0.741362</mn></mtd><mtd><mn>0.468296</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>0.235702</mn></mtd><mtd><mn>0.597209</mn></mtd><mtd><mo>−</mo><mn>0.180599</mn></mtd></mtr><mtr><mtd><mn>0.942809</mn></mtd><mtd><mn>0.205934</mn></mtd><mtd><mo>−</mo><mn>0.251998</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></mrow></math></div></div>
 <p>这张矩阵用于核对行列和数量级；后续验证应使用函数返回的完整精度 E，不要手抄六位小数再要求误差达到 10<sup>−12</sup>。本地双精度运行得到的正交误差约为 3.35×10<sup>−16</sup>，相对重构误差约为 2.19×10<sup>−16</sup>；下面解释两种误差的含义。不同环境末尾几位可能略有差别。</p>
 <p class="source">［Tutorial1.ipynb，C040–C041 给定输入；中间分数、E 与误差为教学推导及本地 NumPy 执行核验结果，原 Notebook 没有保存这些运行输出。］</p>
 </article>
 
 <article class="knowledge" id="tut-gs-validation">
 <h3 id="reuse-week1-79">Orthonormality and span validation（正交归一与空间保持验证）</h3>
-<p class="rating">重要性：★★★★★ · 5/5 核心基础｜理由：任意一组正交单位向量都能通过第一项检查，必须同时验证它是否仍能重构原输入。</p>
+<p class="importance">重要性：★★★★★ · 5/5 核心基础｜理由：任意一组正交单位向量都能通过第一项检查，必须同时验证它是否仍能重构原输入。</p>
 <p>C042–C043 要求计算 <code>E.T@E</code>并与单位矩阵比较。这是必要检查，但“等于单位矩阵就一定正确”的表述遗漏了题目要求的<strong>相同张成空间</strong>。反例是取 4×4 单位矩阵的前三列作为 E：它们完全正交归一，却只能表达第四个坐标为零的向量；原题 V 的第一列第四个坐标为 4，所以这组 E 不是本题答案。</p>
 <p>已知 E 正交归一后，每个 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>𝐞</mi><mi>j</mi><mi>T</mi></msubsup><mi>𝐯</mi></mrow></math>给出 v 在该单位方向的投影系数。把所有系数组起来，再用 E 组合回去，得到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐄</mi><mo stretchy="false">(</mo><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐯</mi><mo stretchy="false">)</mo></mrow></math>。因此可检查：</p>
-<div class="math"><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐄</mi><mo>≈</mo><msub><mi>𝐈</mi><mi>K</mi></msub><mo>,</mo><mspace></mspace><mi>𝐕</mi><mo>≈</mo><mi>𝐄</mi><mo stretchy="false">(</mo><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐕</mi><mo stretchy="false">)</mo><mo>.</mo></mrow></math></div></div>
+<div class="math"><div class="math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐄</mi><mo>≈</mo><msub><mi>𝐈</mi><mi>K</mi></msub><mo>,</mo><mspace></mspace><mi>𝐕</mi><mo>≈</mo><mi>𝐄</mi><mo stretchy="false">(</mo><msup><mi>𝐄</mi><mrow><mi>T</mi></mrow></msup><mi>𝐕</mi><mo stretchy="false">)</mo><mo>.</mo></mrow></math></div></div>
 <p>第二式说明 V 的每一列都能由 E 的列重构。本题 V 的 K 列线性无关，而 E 也有 K 条正交单位列；在精确数学中，两个空间维数相同且前者包含于后者，就能推出空间相等。浮点版本则是相应的数值一致性检查。</p>
 <p><strong>Frobenius norm（弗罗贝尼乌斯范数，教学补充）</strong>把矩阵所有元素的平方相加再开方，可把整张误差矩阵概括为一个大小。下面用它测量 E 的正交误差，并用除以 V 大小的方式报告相对重构误差：</p>
 
@@ -1218,7 +1218,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-gs-boundaries">
 <h3 id="reuse-week1-80">Dependent columns and numerical tolerance（相关列与数值容差）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：零残差或极小残差会使归一化无定义或不可靠，这是正确使用算法必须理解的边界。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：零残差或极小残差会使归一化无定义或不可靠，这是正确使用算法必须理解的边界。</p>
 <p>如果输入列为 (1,1) 与 (2,2)，第二列的投影正好等于它自身，减完后残差为零。此时原空间只有一条独立方向，不可能在保持同一空间的同时输出两条正交单位向量。本教学函数选择报错；若要跳过相关列并输出更少的列，需要改变函数的输出约定，不能悄悄用任意方向补齐。</p>
 <p><strong>Near dependence（近似线性相关）</strong>是另一个问题。教学示例 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐯</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>𝐯</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>14</mn></mrow></msup><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>在精确数学中线性无关，但第二步只剩 (0,10<sup>−14</sup>)。残差只有原列大小的约 10<sup>−14</sup>，低于本实现选择的 10<sup>−12</sup>阈值，所以函数会报“相关或过于接近”。这个结果是数值策略，不是宣称这两个数学向量严格相关。</p>
 <p>浮点数只能用有限位数保存数值。两个非常接近的量相减时，结果可能暴露原本很小的舍入误差；再除以很小的长度，就可能把误差放大。古典 Gram–Schmidt 的旧方向也可能已带有微小误差，所以后续计算不能把数学上的严格正交自动当作机器结果。保留容差并同时检查正交性和重构，才能发现明显的失效。</p>
@@ -1228,7 +1228,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 
 <article class="knowledge" id="tut-help">
 <h3 id="reuse-week1-81">IPython help（IPython 内置帮助）：边运行边查接口</h3>
-<p class="rating">重要性：★★★☆☆ · 3/5 理解支撑｜理由：可以直接检查当前环境中的对象和调用方式，减少依赖记忆写错参数。</p>
+<p class="importance">重要性：★★★☆☆ · 3/5 理解支撑｜理由：可以直接检查当前环境中的对象和调用方式，减少依赖记忆写错参数。</p>
 <p>读懂程序不要求把每个函数参数背下来。教程末尾给出 <strong>Introspection（自省）</strong>工具：在当前 Notebook 中检查对象的帮助，而不是根据函数名猜行为。先导入对象，再查询；例如已执行 <code>import matplotlib.pyplot as plt</code> 后，可以运行 <code>plt?</code>。</p>
 <div class="table-wrap"><table><thead><tr><th>命令</th><th>可获得的信息</th></tr></thead><tbody><tr><td><code>?</code></td><td>IPython 的介绍和使用帮助。</td></tr><tr><td><code>object?</code></td><td>查询对象、类或模块的信息，如 <code>np.histogram?</code> 查看分箱相关参数。</td></tr><tr><td><code>object??</code></td><td>在可用时给更多细节或源代码；不保证任意对象都有可显示的 Python 源码。</td></tr><tr><td><code>%quickref</code></td><td>快速查看 IPython 与 magic 命令参考。</td></tr><tr><td><code>%history</code></td><td>查看会话执行历史，帮助追踪实际运行顺序。</td></tr><tr><td>Tab</td><td>自动补全名称或可访问成员，帮助发现接口并减少拼写错误。</td></tr></tbody></table></div>
 <p>问号和百分号在这里属于 IPython 交互语法，不是可直接复制进所有 .py 文件的普通 Python 语句。历史记录也不等于程序已经可复现：最后仍应能从清晰的初始化状态按顺序得到相同结果。</p>
@@ -1236,7 +1236,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="tut-dive">
 <h3 id="reuse-week1-82">Jupyternaut and Jupyter AI（Jupyternaut 与笔记本 AI 帮助）</h3>
-<p class="rating">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这是课程服务器中的可选求助入口，不是运行前述数值程序的必要条件。</p>
+<p class="importance">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：这是课程服务器中的可选求助入口，不是运行前述数值程序的必要条件。</p>
 <p>教程说明 CS DIVE server（CS JupyterHub 服务器）提供 GenAI 聊天帮助，资料中的版本使用 GPT-OSS。它介绍两条入口：点击左侧工具栏的聊天气泡打开 <strong>Jupyternaut（编程聊天助手）</strong>，或直接在 Notebook 单元中使用 Jupyter AI 扩展。这里记录的是所给教程的环境说明，未登录课程服务器核实当前配置。</p>
 <p class="source">课件或实验配图保留在原本地教材；公开版不镜像，公式与讲解仍可读。</p>
 <p>截图里的 <code>/help</code>显示命令帮助，<code>/clear</code>清空聊天窗口，<code>/export</code>导出对话为 Markdown；<code>/learn</code>与<code>/ask</code>用于让助手了解文件并询问相关内容，<code>@file</code>把选中文件作为上下文；<code>/fix</code>针对选中的报错单元，<code>/generate</code>按文字请求生成 Notebook。这些描述解释原图中的按钮和命令，不代表本次整理已调用这些功能。</p>
@@ -1255,7 +1255,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 <p class="chapter-lead">以下记录的是所给 2026/27 Semester A 资料中的课程安排，不是对 Canvas 当前状态的实时查询。</p>
 <article class="knowledge" id="course-work">
 <h3 id="reuse-week1-84">Learning activities（学习活动）与 Assessment（考核）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：影响学习任务和提交安排；权重冲突需要单独核实，不能用猜测计划成绩。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：影响学习任务和提交安排；权重冲突需要单独核实，不能用猜测计划成绩。</p>
 <p>课程每周安排 2 小时讲课，通过玩具与真实例子讲 XAI 的直觉和原理；1 小时 tutorial（辅导课）用小例子实践。两次作业要求实现、应用并比较 XAI 方法；Assignment 2 采用 <strong>Team-Based Learning（团队学习，TBL）</strong>，4 人一组，结果与分析还会制作成梗图。课程项目 2 人一组，用 XAI 分析真实模型，提交 proposal（计划书）、report（报告）和短视频展示，并进行问答。</p>
 <p>课件指定主要提交格式为 Jupyter notebook（.ipynb），项目必要时可以提交 Python 脚本。Tutorial exercises 的课件截止规则是讲课后两周；项目计划在 Week 13 截止。</p>
 <div class="table-wrap"><table><thead><tr><th>第 5 页原文项目</th><th>标注比例/要求</th><th>解读</th></tr></thead><tbody><tr><td>Coursework（平时考核）</td><td>70%</td><td>与下面三项加总不一致。</td></tr><tr><td>Tutorial exercises</td><td>10%</td><td>按原文保留。</td></tr><tr><td>Assignments</td><td>40%</td><td>按原文保留。</td></tr><tr><td>Course Project</td><td>30%</td><td>按原文保留。</td></tr><tr><td>Final Exam（期末考试）</td><td>30%</td><td>按原文保留。</td></tr><tr><td>通过课程的必要门槛</td><td>期末考试与项目各至少达到 30%</td><td>指两个项目各自的最低得分要求，不是额外权重。</td></tr></tbody></table></div>
@@ -1264,7 +1264,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="course-policy">
 <h3 id="reuse-week1-85">GenAI usage（生成式 AI 使用）与 Academic honesty（学术诚信）</h3>
-<p class="rating">重要性：★★★★☆ · 4/5 重要方法｜理由：直接决定学习工具在不同提交任务中的允许范围。</p>
+<p class="importance">重要性：★★★★☆ · 4/5 重要方法｜理由：直接决定学习工具在不同提交任务中的允许范围。</p>
 <p>第 6 页明确：tutorial 和 assignments 可以使用 GenAI；course project 仅允许用 GenAI 润色报告英语、调试代码或头脑风暴。项目的其他环节，例如写代码、运行实验、分析实验结果，不在该页允许范围内。这里准确记录课程所给要求，不把这份学习笔记当作项目提交内容。</p>
 <p>第 40 页要求完成学校学术诚信线上教程，并强调独立完成作业、不要把程序作为“参考答案”发给同学。可以讨论解决思路，但复制他人代码与提供代码协助复制都可能受到处分；课堂补充说明由院系调查、学院作出决定。处罚范围在资料中从警告到课程不通过不等。</p>
 <p class="note">两页合并理解：第 40 页“自己写程序”的通用要求须和第 6 页按任务划分的 GenAI 具体范围并读，不能用一页默默抹去另一页。若某项具体提交的使用方式边界不清，现有材料不足以代替教师说明。</p>
@@ -1273,7 +1273,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="course-roadmap">
 <h3 id="reuse-week1-86">Course roadmap（课程路线与时间表）</h3>
-<p class="rating">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：帮助看清 Week1 与后续方法的关系，具体安排仍以课程更新为准。</p>
+<p class="importance">重要性：★★☆☆☆ · 2/5 局部拓展｜理由：帮助看清 Week1 与后续方法的关系，具体安排仍以课程更新为准。</p>
 <div class="table-wrap"><table><thead><tr><th>周次／课件日期</th><th>课程计划</th><th>考核计划</th></tr></thead><tbody>
 <tr><td>1 · 2/9</td><td>Introduction / Python / ML；Tut 1</td><td>—</td></tr>
 <tr><td>2 · 9/9</td><td>Interpretable Linear Models（可解释线性模型）；Tut 2</td><td>—</td></tr>
@@ -1294,7 +1294,7 @@ pre code { padding: 0; background: none; font-size: 1em; }
 </article>
 <article class="knowledge" id="course-resources">
 <h3 id="reuse-week1-87">Computing resources（计算资源）与 References（参考资料）</h3>
-<p class="rating">重要性：★★★☆☆ · 3/5 理解支撑｜理由：帮助把本周代码实践接到可使用的环境和课程指定参考。</p>
+<p class="importance">重要性：★★★☆☆ · 3/5 理解支撑｜理由：帮助把本周代码实践接到可使用的环境和课程指定参考。</p>
 <p>课程以 Python 与 Jupyter 为基础，NumPy 用于数组和线代，Matplotlib 用于绘图，scikit-learn 用于机器学习，PyTorch 用于深度学习，SHAP、LIME、Captum、ELI5 是后续解释工具。Week1 本地文件展开的是 Python、NumPy 与 Matplotlib，不能把工具清单当成已讲完这些库。</p>
 <p>课件提供 Google Colab：使用学校 gapps 账号；免费版本有计算限制，Enterprise 计算额度在授课时“正在设置”。另有 CS Lab JupyterHub，可选择 CPU／GPU，细节见 Canvas。老师也接受自己在本地或其他服务器运行，所以这些是课程提供的支持渠道，不是唯一环境。</p>
 <p>XAI 主要参考为 Christoph Molnar 的 <em>Interpretable Machine Learning</em>（课件列第 2 版，2022）、Harvard 的 <em>Explainable AI: From Simple Predictors to Complex Generative Models</em> 课程，以及选定论文。ML 参考书目包括 Müller 与 Guido 的 <em>Introduction to Machine Learning with Python</em>（2017）、Harrington 的 <em>Machine Learning in Action</em>（2012）、Bishop 的 <em>Pattern Recognition and Machine Learning</em>（2006）、Goodfellow 等的 <em>Deep Learning</em>（2016）、Rajaraman 与 Ullman 的 <em>Mining of Massive Datasets</em>（2011），以及 Daumé III 的 <em>A Course in Machine Learning</em>。这是课件列出的背景阅读，本笔记没有把未提供书籍的内容扩写为课堂内容。</p>
