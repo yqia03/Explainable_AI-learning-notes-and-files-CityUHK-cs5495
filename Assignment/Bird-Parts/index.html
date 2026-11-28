@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bird Parts XAI（鸟部件归因） · CS5495</title>
+<link rel="stylesheet" href="../../assets/cityu-unified.css">
+<script defer src="../../assets/cityu-unified.js"></script>
+<style>
+body > main {max-width: 54rem}
+.bird-nav {display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin:1rem 0}
+.bird-formula {padding:.75rem 1rem;border-inline-start:3px solid currentColor;overflow-wrap:anywhere}
+.bird-result {border-collapse:collapse;width:100%;max-width:40rem}
+.bird-result caption {text-align:left;font-weight:700;margin:.5rem 0}
+.bird-result th,.bird-result td {padding:.35rem .5rem;text-align:left;border-bottom:1px solid currentColor}
+blockquote {margin:1em 0;padding-inline-start:1em;border-inline-start:3px solid currentColor}
+</style>
+</head>
+<body class="u-doc" data-u-course="5495">
+<header class="u-header">
+<a class="u-brand" href="../../index.html" aria-label="CS5495 课程首页"><span class="u-mark" aria-hidden="true">CS</span><strong>CS5495</strong><span class="u-brand-label">可解释人工智能</span></a>
+<nav class="u-actions" aria-label="课程入口"><a class="u-home-link" href="../../index.html">课程首页</a><button id="u-theme" type="button" aria-label="切换深浅主题" aria-pressed="false">主题</button></nav>
+</header>
+<main>
+<p class="u-breadcrumb"><a href="../../index.html">课程首页</a> / <a href="../index.html">作业</a> / <span>个人分析</span></p>
+<h1>Bird Parts XAI（鸟部件归因）</h1>
+<p>换掉鸟翼和尾巴的位置后，模型给海鸥的分数从 19.41 升到 23.97，但原先一个很强的原型证据几乎消失了。分数升高，不代表模型仍在看同样的线索。</p>
+<p><strong>我的贡献（QIAN Yuwei）：</strong>整合图像和评分表，并主导了 AI 辅助的部件交互分析。这是我对团队实验的个人解读，不是独立完成的作品或官方答案。</p>
+<nav class="bird-nav" aria-label="演示与分析资料">
+<a href="https://yqia03.github.io/bird-parts-xai/">观看原两分钟演讲</a>
+<a href="https://github.com/yqia03/bird-parts-xai/tree/main/analysis">查看原分析与代码</a>
+<a href="../../chapters/04.html">回看第 4 讲：原型解释</a>
+</nav>
+
+<h2 id="design">Design（对照怎么做）</h2>
+<p>先选定照片和目标鸟种。把鸟分成头、身体与腿、可见翅膀和尾巴四个部件。使用同一个冻结的原型网络比较原布局、头尾互换和翼尾互换；在布局之间固定目标鸟种，所以分数变化描述的是模型对<strong>同一类别</strong>的支持。互换时有 24 像素的间隔，位置和接缝也变了，这是解读结果的关键。</p>
+<table class="bird-result">
+<caption>同一目标类别的分数：各交换布局与原布局比</caption>
+<thead><tr><th scope="col">交换</th><th scope="col">分数降低</th><th scope="col">分数升高</th></tr></thead>
+<tbody><tr><th scope="row">头尾</th><td>20 / 20</td><td>0 / 20</td></tr>
+<tr><th scope="row">翼尾</th><td>14 / 20</td><td>6 / 20</td></tr></tbody>
+</table>
+<p>4 个部件可以组成 16 个子集。20 张照片 × 3 种布局 × 16 个子集，共得到 960 个标量分数。16 次计算来自同一布局，不能当作 16 张独立照片；这里比较的是 20 张原始照片。</p>
+
+<h2 id="interaction">Interaction（怎样看出两个部件是否互相补强）</h2>
+<p>用一个教学示例：背景分数为 1，只放头时为 3，只放翅膀时为 4，两个一起放时为 8。头单独增加 2 分，翼单独增加 3 分。如果两者互不影响，合计应是 1 + 2 + 3 = 6；实际比分离加和高 2 分。</p>
+<p class="bird-formula">二阶差分 = 8 − 3 − 4 + 1 = 2</p>
+<p>上式只比较背景上有无这两个部件。真实实验还要问：身体或尾巴已经出现时，头与翼是否仍然互相补强？Shapley–Taylor 二阶分解会用不同背景下的二阶差分来计算配对项，一个配对项可能包含更高阶作用的一部分，不等于某个独立的解剖机制。</p>
+<p>回到海鸥：从原布局到翼尾互换，头–翼配对项从 +4.88 降到 +0.57，原型 158 的贡献从 7.07 降到 0.08，目标总分却升高了。配对项和原型贡献来自两种分解，不能直接相加；两者都提醒我们<strong>一个解释项的走向，不等于总分的走向</strong>。</p>
+<details>
+<summary>理解检查：如果「头与翅一起」的分数是 6，怎样解释？</summary>
+<p>二阶差分是 6 − 3 − 4 + 1 = 0。在这个背景里，合起来刚好等于两个部件各自的增量；换一个背景，二阶差分仍可能变化。</p>
+</details>
+
+<h2 id="reproduce">Reproduce（复算结果）</h2>
+<p>从原仓库根目录用 Python 3.10 或以上运行以下命令。程序读取已发布分数，复算四部件的单项和配对项，不下载模型或照片，也不重新推理。</p>
+<pre><code>python3 analysis/example.py
+python3 -m unittest discover -s analysis/tests -v</code></pre>
+<p>若想先在表格里做一个检查，打开 <a href="https://github.com/yqia03/bird-parts-xai/blob/main/examples/gull.csv">海鸥评分表</a>，对比原布局和翼尾互换的目标总分；再看 <a href="https://github.com/yqia03/bird-parts-xai/blob/main/analysis/score_changes.svg">20 张照片的变化图</a>，判断这张海鸥照片是不是常见情形。</p>
+<p><strong>能得出什么：</strong>在这组探索样本里，换位置后分数和证据可以不同向。这个结果不是分类准确率的变化，也没有单独隔离解剖结构的影响。位置、接缝和背景处理都是可能原因；平移完整鸟图也会改变分数。</p>
+
+<h2 id="team">团队分工</h2>
+<ul>
+<li><a href="https://github.com/Bright430">WANG Shuangjing</a>：运行冻结模型，导出目标分数和原型贡献。</li>
+<li><a href="https://github.com/PP201666">JIN Yupeng</a>：制作鸟部件蒙版、编辑后的布局和平移对照。</li>
+<li><a href="https://github.com/yqia03">QIAN Yuwei</a>：整合图像与分数表，主导 AI 辅助的交互分析。</li>
+<li><a href="https://github.com/simon27493619-byte">WANG Siming</a>：审核图像和数值、准备演讲材料。</li>
+</ul>
+<h2 id="references">References（参考资料）</h2>
+<ul>
+<li><a href="https://github.com/yqia03/bird-parts-xai">原团队作品与资源说明</a></li>
+<li><a href="https://proceedings.mlr.press/v119/sundararajan20a.html">Sundararajan 等：The Shapley Taylor Interaction Index</a></li>
+</ul>
+</main>
+</body>
+</html>

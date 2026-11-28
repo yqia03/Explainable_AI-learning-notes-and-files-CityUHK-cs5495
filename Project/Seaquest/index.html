@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seaquest DQN XAI（课程项目与个人贡献） · CS5495</title>
+<link rel="stylesheet" href="../../assets/cityu-unified.css"><script defer src="../../assets/cityu-unified.js"></script>
+<style>video{display:block;width:min(100%,56rem);max-height:65vh;background:#20272c;border-radius:.55rem}th,td{padding:.4rem .75rem;text-align:right}th:first-child,td:first-child{text-align:left}.result-table{overflow:auto;max-width:100%}.result-table table{border-collapse:collapse}.result-table thead{border-bottom:1px solid currentColor}</style>
+</head><body class="u-doc" data-u-course="5495"><header class="u-header"><a class="u-brand" href="../../index.html" aria-label="CS5495 课程首页"><span class="u-mark" aria-hidden="true">CS</span><strong>CS5495</strong><span class="u-brand-label">可解释人工智能</span></a><nav class="u-actions" aria-label="课程入口"><a class="u-home-link" href="../index.html">课程项目</a><button id="u-theme" type="button" aria-label="切换深浅主题" aria-pressed="false">主题</button></nav></header>
+<main><p class="u-breadcrumb"><a href="../../index.html">课程首页</a> / <a href="../index.html">课程项目</a></p>
+<h1>Seaquest DQN XAI（智能体会看氧气表吗？）</h1>
+<p>这是 CS5495 的团队项目。下面把公开演示、报告和复现实验放到一个入口，并标明我负责的部分。它不是官方参考答案。</p>
+<h2 id="my-contributions">我负责什么</h2>
+<p>我（QIAN Yuwei）搭了第一版采集、回放和数据去重流程，用四帧输入的哈希确认评估样本是否与选方法用过的样本重复。我分析了重新访问的状态，复核了后续实验的数据，整理报告并制作了演示动画。</p>
+<p>队友 JIN Yupeng 搭建了解释方法基准，采集并分析了带粘滞动作的后续数据，设计了生命损失案例对比，独立复核结果并录制了讲解。署名与工具说明见<a href="https://github.com/yqia03/seaquest-dqn-xai#contributors">原项目的 Contributors</a>。</p>
+<h2 id="comparison">同一批画面，换一种遮挡为什么结论就反了？</h2>
+<p>DQN 给每个动作一个分数。先记录原动作领先第二选择多少，再分别遮住氧气表和等面积的邻近区域，比较哪次遮挡让领先幅度下降更多。表中的正数表示遮氧气表影响更大，负数表示遮邻近区域影响更大。</p>
+<div class="result-table" role="region" aria-label="按氧气水平比较遮挡结果" tabindex="0"><table><thead><tr><th scope="col">氧气水平</th><th scope="col">决策数</th><th scope="col">填黑</th><th scope="col">模糊</th></tr></thead><tbody><tr><th scope="row">低</th><td>100</td><td>−0.386</td><td>+0.037</td></tr><tr><th scope="row">中</th><td>100</td><td>−0.814</td><td>+0.039</td></tr><tr><th scope="row">高</th><td>100</td><td>−1.125</td><td>+0.042</td></tr></tbody></table></div>
+<p>比如低氧组，填黑时邻近区域的影响更大，模糊时却是氧气表的影响更大。实验只改变网络看到的像素，不改变游戏里的氧气值。结果说明替换方式会改变对即时动作分数的解释，不能据此断言遮挡会导致角色死亡。</p>
+<h2 id="demo">项目演示</h2><video controls playsinline preload="none" poster="assets/demo-preview.gif" aria-label="Seaquest 项目讲解"><source src="assets/demo.mp4" type="video/mp4"><a href="assets/demo.mp4" download>下载视频</a></video>
+<p><a href="assets/demo.mp4" download>下载 59 秒演示视频</a> · <a href="https://github.com/yqia03/seaquest-dqn-xai#demo">原演示入口（仍可访问）</a></p>
+<h2 id="downloads">报告与复现</h2><ul>
+<li><a href="report/Group65-Seaquest.pdf" download>团队报告（PDF）</a> · <a href="report/Group65-Seaquest.ipynb" download>可复现笔记本（IPYNB）</a></li>
+<li><a href="results/sticky_game_contrasts.csv" download>逐局对照数据（CSV）</a> · <a href="results/sticky_published_estimates.csv" download>汇总估计（CSV）</a> · <a href="analysis/oxygen_contrasts.py" download>复现脚本（Python）</a></li>
+<li><a href="https://github.com/yqia03/Explainable_AI-learning-notes-and-files-CityUHK-cs5495/tree/main/Project/Seaquest">课程仓库内的完整复现文件和 README</a></li>
+</ul></main></body></html>
